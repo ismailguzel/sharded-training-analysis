@@ -1,0 +1,7 @@
+/results/
+slurm-*.out
+__pycache__/
+*.sqlite
+*.nsys-rep
+nccl.*.log
+nccl.*.log.gz

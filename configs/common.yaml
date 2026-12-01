@@ -1,0 +1,17 @@
+model_name: /model
+num_layers_override: null
+seq_len: 4096
+vocab_size: null
+micro_batch: 1
+grad_accum: 8
+iters: 80
+warmup_iters: 10
+profile_start: 40
+profile_end: 50
+activation_checkpointing: true
+lr: 1.0e-4
+betas: [0.9, 0.95]
+weight_decay: 0.1
+grad_clip: 1.0
+seed: 1234
+nvml_sample_ms: 100

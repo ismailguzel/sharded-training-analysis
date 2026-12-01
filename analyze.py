@@ -4,6 +4,7 @@ import csv
 from collections import Counter, defaultdict
 from io import TextIOWrapper
 from math import isclose
+from pathlib import Path
 from statistics import correlation, mean, stdev
 from zipfile import ZipFile
 
@@ -82,5 +83,7 @@ def analyze(path):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("archive", help="Path to Supporting-Data-S1.zip")
+    parser.add_argument("archive", nargs="?",
+                        default=Path(__file__).resolve().parent / "data" / "Supporting-Data-S1.zip",
+                        help="Path to Data S1 (defaults to the copy bundled with this repository)")
     analyze(parser.parse_args().archive)
