@@ -1,0 +1,2483 @@
+{
+  "qwen": {
+    "gpus": 16,
+    "sequence_length": 2048,
+    "case_order": [
+      "X-D",
+      "L-E",
+      "L-D",
+      "X-E"
+    ],
+    "cases": {
+      "L-E": {
+        "profiled_steps": [
+          5,
+          6
+        ],
+        "profiled_rank_mean_seconds_per_step": {
+          "window_s": 6.27109339578125,
+          "compute_s": 4.66724364565625,
+          "comm_total_s": 5.4514956311875,
+          "comm_overlapped_s": 3.9638187824375,
+          "comm_exposed_s": 1.48767684875,
+          "idle_s": 0.116172901375
+        },
+        "logical_calls_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 8448,
+          "all_reduce": 4224,
+          "reduce_scatter_tensor": 4224
+        },
+        "logical_buffer_bytes_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 1146086817792,
+          "all_reduce": 573043408896,
+          "reduce_scatter_tensor": 2292173635584
+        }
+      },
+      "X-E": {
+        "profiled_steps": [
+          5,
+          6
+        ],
+        "profiled_rank_mean_seconds_per_step": {
+          "window_s": 11.1265261051875,
+          "compute_s": 4.1936902484375,
+          "comm_total_s": 10.7327474285,
+          "comm_overlapped_s": 3.8715497571875,
+          "comm_exposed_s": 6.8611976713125,
+          "idle_s": 0.0716381854375
+        },
+        "logical_calls_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 8448,
+          "all_reduce": 4224,
+          "reduce_scatter_tensor": 4224
+        },
+        "logical_buffer_bytes_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 1146086817792,
+          "all_reduce": 573043408896,
+          "reduce_scatter_tensor": 2292173635584
+        }
+      },
+      "L-D": {
+        "profiled_steps": [
+          5,
+          6
+        ],
+        "profiled_rank_mean_seconds_per_step": {
+          "window_s": 5.5402817859999995,
+          "compute_s": 4.5143158784375,
+          "comm_total_s": 3.86550680425,
+          "comm_overlapped_s": 3.0113773954375,
+          "comm_exposed_s": 0.8541294088125,
+          "idle_s": 0.17183649875
+        },
+        "logical_calls_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 8448,
+          "reduce_scatter_tensor": 4224,
+          "all_reduce": 528
+        },
+        "logical_buffer_bytes_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 1146086817792,
+          "reduce_scatter_tensor": 2292173635584,
+          "all_reduce": 71630426112
+        }
+      },
+      "X-D": {
+        "profiled_steps": [
+          5,
+          6
+        ],
+        "profiled_rank_mean_seconds_per_step": {
+          "window_s": 9.01587946078125,
+          "compute_s": 4.0941327369375,
+          "comm_total_s": 8.56845614865625,
+          "comm_overlapped_s": 3.71757876615625,
+          "comm_exposed_s": 4.8508773825,
+          "idle_s": 0.07086934134375
+        },
+        "logical_calls_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 8448,
+          "reduce_scatter_tensor": 4224,
+          "all_reduce": 528
+        },
+        "logical_buffer_bytes_sum_over_ranks_in_audited_step": {
+          "all_gather_into_tensor": 1146086817792,
+          "reduce_scatter_tensor": 2292173635584,
+          "all_reduce": 71630426112
+        }
+      }
+    }
+  },
+  "zero": {
+    "s2_zero3_nooverlap": {
+      "steps": [
+        10,
+        11
+      ],
+      "exposed_s": 17.56149057975
+    },
+    "s1_zero3": {
+      "steps": [
+        10,
+        11
+      ],
+      "exposed_s": 7.7532690848125
+    }
+  },
+  "qwen_fp32": [
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 9.02904760341058e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-D",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.782559970080383e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.977010229709141e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.059361972496424e-05
+    },
+    {
+      "block": 1,
+      "case": "FSDP2",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.984950016999326e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.248838600560767e-05
+    },
+    {
+      "block": 1,
+      "case": "L-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.968801929880912e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.227071842828965e-05
+    },
+    {
+      "block": 1,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.870968897236e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 1,
+      "gradient_max_error": 3.166496753692627e-08,
+      "parameter_max_error": 3.842636942863464e-06,
+      "relative_update_error": 7.355680917695946e-05
+    },
+    {
+      "block": 1,
+      "case": "HSDP8-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.91186149792523e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-E",
+      "gas": 8,
+      "gradient_max_error": 9.778887033462524e-09,
+      "parameter_max_error": 9.283889085054398e-06,
+      "relative_update_error": 8.86346740645211e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 1,
+      "gradient_max_error": 3.213062882423401e-08,
+      "parameter_max_error": 3.6964192986488342e-06,
+      "relative_update_error": 7.222442492661696e-05
+    },
+    {
+      "block": 2,
+      "case": "X-D",
+      "gas": 8,
+      "gradient_max_error": 9.313225746154785e-09,
+      "parameter_max_error": 9.141047485172749e-06,
+      "relative_update_error": 8.911383391924097e-05
+    }
+  ],
+  "gemma_compatibility": {
+    "status": "PASS",
+    "sequence_length": 4096,
+    "gpus": 16,
+    "order": [
+      "FSDP2",
+      "HSDP8-D",
+      "HSDP8-E",
+      "L-D",
+      "X-D",
+      "X-E",
+      "L-E"
+    ],
+    "cases": {
+      "FSDP2": {
+        "optimizer_steps": 3,
+        "max_train_allocated_gib": 23.552892684936523,
+        "max_setup_allocated_gib": 22.205289840698242
+      },
+      "HSDP8-D": {
+        "optimizer_steps": 3,
+        "max_train_allocated_gib": 29.097694396972656,
+        "max_setup_allocated_gib": 22.23138427734375
+      },
+      "HSDP8-E": {
+        "optimizer_steps": 3,
+        "max_train_allocated_gib": 29.097694396972656,
+        "max_setup_allocated_gib": 22.23138427734375
+      },
+      "L-D": {
+        "optimizer_steps": 3,
+        "max_train_allocated_gib": 40.18729782104492,
+        "max_setup_allocated_gib": 22.283573150634766
+      },
+      "X-D": {
+        "optimizer_steps": 3,
+        "max_train_allocated_gib": 40.18729782104492,
+        "max_setup_allocated_gib": 22.283573150634766
+      },
+      "X-E": {
+        "optimizer_steps": 3,
+        "max_train_allocated_gib": 40.18729782104492,
+        "max_setup_allocated_gib": 22.283573150634766
+      },
+      "L-E": {
+        "optimizer_steps": 3,
+        "max_train_allocated_gib": 40.18729782104492,
+        "max_setup_allocated_gib": 22.283573150634766
+      }
+    }
+  }
+}

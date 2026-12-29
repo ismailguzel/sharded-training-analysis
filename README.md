@@ -2,6 +2,8 @@
 
 Training and measurement code for *Communication volume, overlap, and iteration time in sharded language model training*.
 
+For the subsequent MareNostrum 5 and TRUBA study, see [Shard placement and replica synchronization](shard-placement/). It has a separate analysis script and data supplement.
+
 ## Reproduce the main results
 
 With Python 3.10 or later, run:

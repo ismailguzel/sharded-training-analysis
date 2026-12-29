@@ -1,0 +1,307 @@
+{
+  "model": "Qwen/Qwen3.5-9B",
+  "gpus": 16,
+  "nodes": 4,
+  "lengths": {
+    "2048": [
+      {
+        "block": 1,
+        "sequence_length": 2048,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41601,
+        "reverse_order": false,
+        "order": [
+          "HSDP8-D",
+          "HSDP8-E",
+          "L-E",
+          "X-D",
+          "X-E",
+          "L-D",
+          "FSDP2"
+        ],
+        "node_pairing": [
+          [0, 1],
+          [2, 3]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 6, 7],
+            [4, 5, 2, 3],
+            [8, 9, 14, 15],
+            [12, 13, 10, 11]
+          ]
+        }
+      },
+      {
+        "block": 2,
+        "sequence_length": 2048,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41602,
+        "reverse_order": false,
+        "order": [
+          "FSDP2",
+          "X-D",
+          "L-D",
+          "X-E",
+          "HSDP8-D",
+          "L-E",
+          "HSDP8-E"
+        ],
+        "node_pairing": [
+          [0, 2],
+          [1, 3]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 10, 11],
+            [4, 5, 14, 15],
+            [8, 9, 2, 3],
+            [12, 13, 6, 7]
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "sequence_length": 2048,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41601,
+        "reverse_order": true,
+        "order": [
+          "FSDP2",
+          "L-D",
+          "X-E",
+          "X-D",
+          "L-E",
+          "HSDP8-E",
+          "HSDP8-D"
+        ],
+        "node_pairing": [
+          [0, 3],
+          [1, 2]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 14, 15],
+            [4, 5, 10, 11],
+            [8, 9, 6, 7],
+            [12, 13, 2, 3]
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "sequence_length": 2048,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41602,
+        "reverse_order": true,
+        "order": [
+          "HSDP8-E",
+          "L-E",
+          "HSDP8-D",
+          "X-E",
+          "L-D",
+          "X-D",
+          "FSDP2"
+        ],
+        "node_pairing": [
+          [0, 1],
+          [2, 3]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 6, 7],
+            [4, 5, 2, 3],
+            [8, 9, 14, 15],
+            [12, 13, 10, 11]
+          ]
+        }
+      }
+    ],
+    "4096": [
+      {
+        "block": 1,
+        "sequence_length": 4096,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41603,
+        "reverse_order": false,
+        "order": [
+          "FSDP2",
+          "HSDP8-D",
+          "HSDP8-E",
+          "L-D",
+          "X-D",
+          "X-E",
+          "L-E"
+        ],
+        "node_pairing": [
+          [0, 2],
+          [1, 3]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 10, 11],
+            [4, 5, 14, 15],
+            [8, 9, 2, 3],
+            [12, 13, 6, 7]
+          ]
+        }
+      },
+      {
+        "block": 2,
+        "sequence_length": 4096,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41604,
+        "reverse_order": false,
+        "order": [
+          "X-D",
+          "FSDP2",
+          "HSDP8-D",
+          "HSDP8-E",
+          "L-D",
+          "X-E",
+          "L-E"
+        ],
+        "node_pairing": [
+          [0, 3],
+          [1, 2]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 14, 15],
+            [4, 5, 10, 11],
+            [8, 9, 6, 7],
+            [12, 13, 2, 3]
+          ]
+        }
+      },
+      {
+        "block": 3,
+        "sequence_length": 4096,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41603,
+        "reverse_order": true,
+        "order": [
+          "L-E",
+          "X-E",
+          "X-D",
+          "L-D",
+          "HSDP8-E",
+          "HSDP8-D",
+          "FSDP2"
+        ],
+        "node_pairing": [
+          [0, 1],
+          [2, 3]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 6, 7],
+            [4, 5, 2, 3],
+            [8, 9, 14, 15],
+            [12, 13, 10, 11]
+          ]
+        }
+      },
+      {
+        "block": 4,
+        "sequence_length": 4096,
+        "warmup": 10,
+        "measured": 30,
+        "micro_batch": 1,
+        "gradient_accumulation": 8,
+        "order_seed": 41604,
+        "reverse_order": true,
+        "order": [
+          "L-E",
+          "X-E",
+          "L-D",
+          "HSDP8-E",
+          "HSDP8-D",
+          "FSDP2",
+          "X-D"
+        ],
+        "node_pairing": [
+          [0, 2],
+          [1, 3]
+        ],
+        "hsdp4": {
+          "L": [
+            [0, 1, 2, 3],
+            [4, 5, 6, 7],
+            [8, 9, 10, 11],
+            [12, 13, 14, 15]
+          ],
+          "X": [
+            [0, 1, 10, 11],
+            [4, 5, 14, 15],
+            [8, 9, 2, 3],
+            [12, 13, 6, 7]
+          ]
+        }
+      }
+    ]
+  }
+}
