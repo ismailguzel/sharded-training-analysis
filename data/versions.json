@@ -1,0 +1,57 @@
+{
+  "replay_tested_on": "3.15.2",
+  "preflight": {
+    "qwen": {
+      "repo": "Qwen/Qwen3.5-9B",
+      "revision": "c202236235762e1c871ad0ccb60c8ee5ba337b9a",
+      "python": "3.12.3",
+      "torch": "2.13.0a0+8145d630e8.nv26.06",
+      "transformers": "5.14.1",
+      "gpu": "NVIDIA H100",
+      "status": "PASS",
+      "fp32": {
+        "reference_loss": 5.552649021148682,
+        "accumulation_loss": 5.552649021148682,
+        "gradient_tensors_checked": 56,
+        "maximum_gradient_difference": 1.2665987014770508e-07
+      }
+    },
+    "gemma": {
+      "repo": "google/gemma-4-12B",
+      "revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+      "python": "3.12.3",
+      "torch": "2.13.0a0+8145d630e8.nv26.06",
+      "transformers": "5.14.1",
+      "gpu": "NVIDIA H100",
+      "status": "PASS",
+      "fp32": {
+        "reference_loss": 5.566843509674072,
+        "accumulation_loss": 5.566843509674072,
+        "gradient_tensors_checked": 79,
+        "maximum_gradient_difference": 2.6702880859375e-05
+      }
+    }
+  },
+  "qwen_mesh_pilot_sha256": "5b3957864bbd8e4cec9022e4c35436804cba7df5e503835a6e9bc52dda4270c4",
+  "qwen_mesh_local_sha256": "8030d28a2a588080dc79aa0786ff6d34dabe22735c42a94a3ada13db03d1ad5d",
+  "qwen27_input_sha256": {
+    "data.py": "a36c4966e86e03338c614d1899df91757fbda9b4849daac926dbf09acddfe293",
+    "dist_utils.py": "63fb7d73c8b53866b4f59588614ced9cc36ed26fa4714b87adac080fdf5dc93f",
+    "train.py": "51be0e0cf1c67fdd70ec211eaf18ebe1be6b3a8538af3e68da66c69f977293f2",
+    "common.yaml": "672827a226781627138132e2377e3a8164cc2e0936da2c2be61e5d41779097a3",
+    "run_rank.sh": "a4c4b6e4a7ae771c0cfeb308ef716f134c73c98dbeab81a2d5bb45081abdff29",
+    "ds_s1_zero3.json": "13a7f0f03e783752bd9ffe0cbb1125caeff43897159046431a5f15589f4fde2a",
+    "ds_s2_zero3_nooverlap.json": "d830c33afad6671253aba3d49a5d1bc1dde2450eb3d500ad060f5f85879d5631",
+    "config.json": "69db4eb7196bc8190813231b3018ca05d8c2e3abc7b1af19d55c157af44a9d9c"
+  },
+  "wikitext": {
+    "dataset": "Salesforce/wikitext",
+    "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "model": "google/gemma-4-12B",
+    "model_revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+    "packed_sha256": "9dbaef6fb771851c5a680da829fce088f9c71eefee269ca9e6d1bad3ea4d2a1b"
+  },
+  "article_order_sha256": "b34c0dca7fa5834a48f4bd35b6cd28b1784c30f07fd7c3e36af02f2874f550c2",
+  "software_scope": "MN5 family preflights only. Historical per-run versions are incomplete.",
+  "source_notes": "qwen_mesh_local_sha256 describes the earlier inspection copy in the frozen S1 archive. See mn5/configs/provenance.json for the individual experiment sources. Site paths and identifiers are omitted."
+}

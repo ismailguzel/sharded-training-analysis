@@ -1,0 +1,26 @@
+# Tek doğruluk kaynağı — tüm stratejiler bu dosyayı okur.
+# DeepSpeed json'larındaki micro_batch/GAS değerleri train.py tarafından buradan OVERRIDE edilir.
+
+# MN5 üzerindeki yerel model dizini.
+model_name: /model/Qwen3.6-27B
+num_layers_override: null   # pilot için 8 yap; ana deneylerde null (tam model)
+seq_len: 4096
+vocab_size: null            # null = model config'ten al
+
+# Kontrollü mod: tüm stratejilerde ORTAK (pilot adım 6'da belirlenip sabitlenir)
+micro_batch: 1
+grad_accum: 8               # global batch = micro_batch * grad_accum * DP dünyası
+
+iters: 80                   # toplam ölçüm iterasyonu
+warmup_iters: 10            # dışlanır
+profile_start: 40           # nsys capture-range penceresi [start, end)
+profile_end: 50
+
+activation_checkpointing: true
+lr: 1.0e-4
+betas: [0.9, 0.95]
+weight_decay: 0.1
+grad_clip: 1.0
+seed: 1234
+
+nvml_sample_ms: 100

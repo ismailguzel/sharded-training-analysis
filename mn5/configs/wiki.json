@@ -1,0 +1,53 @@
+{
+  "dataset": "Salesforce/wikitext",
+  "dataset_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "model": "google/gemma-4-12B",
+  "model_revision": "1a2c7729392586f5ecddae8807ee2ef741eabb9a",
+  "packed_sha256": "9dbaef6fb771851c5a680da829fce088f9c71eefee269ca9e6d1bad3ea4d2a1b",
+  "article_order_sha256": "b34c0dca7fa5834a48f4bd35b6cd28b1784c30f07fd7c3e36af02f2874f550c2",
+  "gpus": 16,
+  "windows": [
+    [
+      0,
+      5120
+    ],
+    [
+      5120,
+      10240
+    ],
+    [
+      10240,
+      15360
+    ],
+    [
+      15360,
+      20480
+    ]
+  ],
+  "block_orders": [
+    [
+      "synthetic-FSDP2",
+      "synthetic-L-D",
+      "real-FSDP2",
+      "real-L-D"
+    ],
+    [
+      "synthetic-L-D",
+      "synthetic-FSDP2",
+      "real-L-D",
+      "real-FSDP2"
+    ],
+    [
+      "real-FSDP2",
+      "real-L-D",
+      "synthetic-FSDP2",
+      "synthetic-L-D"
+    ],
+    [
+      "real-L-D",
+      "real-FSDP2",
+      "synthetic-L-D",
+      "synthetic-FSDP2"
+    ]
+  ]
+}

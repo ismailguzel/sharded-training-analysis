@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "Please cite the software and identify the Git commit used for your analysis."
+title: "Shard placement and replica synchronization in hybrid sharded data parallel training"
+type: software
+authors:
+  - family-names: "Güzel"
+    given-names: "İsmail"
+repository-code: "https://github.com/ismailguzel/sharded-training-analysis"
+abstract: "Measurement code and offline analysis for hybrid sharded training on MareNostrum 5 and TRUBA."
+keywords:
+  - distributed training
+  - hybrid sharding
+  - collective communication
+  - performance measurement

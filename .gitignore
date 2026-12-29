@@ -5,3 +5,14 @@ __pycache__/
 *.nsys-rep
 nccl.*.log
 nccl.*.log.gz
+**/results/
+*.pyc
+*.safetensors
+*.parquet
+*.u32
+*.sif
+*.pt
+*.log
+*.jsonl
+.DS_Store
+.env

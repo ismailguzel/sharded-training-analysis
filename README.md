@@ -1,62 +1,31 @@
-# Communication in sharded language model training
+# Shard placement and replica synchronization in hybrid sharded data parallel training
 
-Training and measurement code for *Communication volume, overlap, and iteration time in sharded language model training*.
+How does the cost of spanning nodes change when replicas synchronize only at the end of gradient accumulation? This repository contains the code and measurements for a controlled study on **MareNostrum 5 (MN5)** and a comparison of Qwen 27B on **TRUBA and MN5**.
 
-For the subsequent MareNostrum 5 and TRUBA study, see [Shard placement and replica synchronization](shard-placement/). It has a separate analysis script and data supplement.
+## Reproduce the results offline
 
-## Reproduce the main results
+From the repository root, use Python 3.10 or later with the standard library. No GPU, network access, external data or package installation is required.
 
-With Python 3.10 or later, run:
-
-```shell
-python3 analyze.py
+```sh
+python3 -I reproduction/verify.py
+python3 -I reproduction/replay.py
 ```
 
-The script reads the bundled [Supporting Data S1](data/Supporting-Data-S1.zip) using the Python standard library. It reproduces the main configuration table, the ZeRO-3 overlap-setting timing contrasts, and three pooled volume–time fits. The four CSV files describe 51 unprofiled timing launches and 17 separately collected profiles. The archive's README defines their columns and units. An optional positional argument selects another copy of the archive.
+The first command checks source versions, block orders, data integrity and agreement with the paper supplement. The second prints the full report. For a smaller download, extract [Supplementary material S1](shard-placement/shard-evidence.zip) and run `python3 -I replay.py` in the extracted directory.
 
-## Training configurations
-
-The shared training loop is in [src/train.py](src/train.py). [configs/common.yaml](configs/common.yaml) sets the sequence length to 4096, micro-batch size to one, gradient accumulation to eight and the iteration count to 80. The model is initialized from the text configuration of Qwen3.6-27B. Inputs are synthetic tokens generated separately on each rank. The container reads the model configuration from the directory mounted at `/model`.
-
-| Strategy argument | Runtime and sharding | GPUs in the study |
+| Study component | Design | Where to start |
 | --- | --- | --- |
-| `s1_zero3` | DeepSpeed ZeRO-3, communication overlap enabled | 8, 16, 32 |
-| `s2_zero3_nooverlap` | DeepSpeed ZeRO-3, communication overlap disabled | 8, 16, 32 |
-| `s3_fsdp2` | PyTorch FSDP2, full-world shard group | 8, 16, 32 |
-| `s4_hsdp4` | PyTorch HSDP, four ranks per shard group | 8, 16, 32 |
-| `s5_hsdp8` | PyTorch HSDP, eight ranks per shard group | 16, 32 |
-| `s6_zero2` | DeepSpeed ZeRO-2, communication overlap enabled | 8, 16, 32 |
+| MN5, Qwen 9B and Gemma 12B | Four-GPU shards, two layouts and two replica schedules on 16 H100 GPUs | [MN5 code](mn5/) and [MN5 data](data/mn5/) |
+| MN5, scale and workload checks | Four eight-GPU allocations per model and four separate 16-GPU Gemma WikiText-103 allocations | [Designs](mn5/configs/) and [analysis guide](reproduction/) |
+| TRUBA, Qwen 27B | 51 timing launches and 17 separate profiles on 8, 16 and 32 H200 GPUs | [TRUBA code](truba/) and [TRUBA data](data/truba/) |
+| Cross-system comparison | Matched Qwen 27B workload at 16 and 32 GPUs, with different allocation designs | [MN5 configuration](mn5/configs/qwen27.json) and [metric definitions](data/) |
 
-The three DeepSpeed configurations are the JSON files in `configs/`. PyTorch's full and hybrid configurations are defined by the device meshes in `setup_fsdp` in the training script. The study used four H200 GPUs per node, NVIDIA PyTorch 26.06-py3 (torch 2.13.0a0+8145d630e8.nv26.6.54250401), Transformers 5.14.1, DeepSpeed 0.19.2, and Flash Linear Attention 0.5.1.
+Deferral reduced the cross-node to local step-time ratio in all 15 complete placement blocks. The magnitude for Gemma at 4,096 tokens is sensitive to one allocation. The eight-GPU comparisons cover only local sharding. DeepSpeed ZeRO-3 communication overlap and replica synchronization in PyTorch are different interventions.
 
-## Example Slurm launch
+## Scope and citation
 
-The example expects Slurm, an NVIDIA GPU runtime, Apptainer, and shared access to the repository, the container image and the Qwen configuration directory. Nsight Systems is used inside the image for profile launches. Set `CONTAINER` and `MODEL_DIR` to absolute paths on your cluster. Submit from the repository root. For example, the following commands request separate timing and profile allocations at 16 GPUs:
+The [data guide](data/) defines the measurement windows and exclusions. The [reproduction guide](reproduction/) maps outputs to the manuscript. [CITATION.cff](CITATION.cff) describes this software. Record the Git commit with any derived analysis.
 
-```shell
-export CONTAINER=/path/to/training-image.sif
-export MODEL_DIR=/path/to/Qwen3.6-27B
-sbatch --nodes=4 slurm/run_cell.sbatch s1_zero3 timing
-sbatch --nodes=4 slurm/run_cell.sbatch s1_zero3 profile
-```
+The earlier TRUBA-only study has its own [archive](data/truba/legacy-truba.zip) and command, `python3 -I truba/analysis/analyze.py`. Its observations overlap with the combined study and should not be counted twice.
 
-The launcher writes to `results/<strategy>/<nodes>n/<mode>-<job-id>/`. Each rank writes an NCCL log. Rank zero writes the iteration timings. For each timing launch, take the mean over iterations 10–39 and 50–79. The study used three timing launches per configuration and GPU count. Each accepted profile captured iterations 40–49.
-
-## Process a new profile
-
-Set `run_dir` to the profile launch directory and `ranks` to its GPU count. To recover collective counts by operation, NCCL data type and communicator size:
-
-```shell
-python3 analysis/count_nccl.py "$run_dir" --ranks "$ranks" > "$run_dir/collective-counts.json"
-```
-
-To export per-rank Nsight reports and calculate kernel overlap, use a shell with the matching Nsight Systems CLI:
-
-```shell
-for report in "$run_dir"/*.nsys-rep; do
-    nsys export --type sqlite -o "${report%.nsys-rep}.sqlite" "$report"
-done
-python3 analysis/overlap_from_nsys.py "$run_dir"
-```
-
-Each `overlap_rank*.json` reports the union of NCCL kernel intervals, its overlap with non-NCCL kernels, and exposed communication. Data S1 contains the reduced measurements used in the paper. The original per-rank log streams and binary captures remain with the computing facility.
+The public files exclude training text, model weights, raw profiler databases, scheduler logs, private paths and physical device identifiers. Reanalysis of the recorded values is independent of GPU execution. New measurements require local cluster configuration and appropriate model and data access.

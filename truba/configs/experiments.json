@@ -1,0 +1,52 @@
+{
+  "model": "Qwen/Qwen3.6-27B",
+  "gpus_by_strategy": {
+    "s1_zero3": [
+      8,
+      16,
+      32
+    ],
+    "s2_zero3_nooverlap": [
+      8,
+      16,
+      32
+    ],
+    "s3_fsdp2": [
+      8,
+      16,
+      32
+    ],
+    "s4_hsdp4": [
+      8,
+      16,
+      32
+    ],
+    "s6_zero2": [
+      8,
+      16,
+      32
+    ],
+    "s5_hsdp8": [
+      16,
+      32
+    ]
+  },
+  "timing_launches_per_cell": 3,
+  "accepted_profiles_per_cell": 1,
+  "steps": 80,
+  "kept_zero_based_inclusive": [
+    [
+      10,
+      39
+    ],
+    [
+      50,
+      79
+    ]
+  ],
+  "profile_zero_based_inclusive": [
+    40,
+    49
+  ],
+  "memory": "rank 0, includes setup"
+}
