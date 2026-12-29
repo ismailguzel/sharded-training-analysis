@@ -240,7 +240,7 @@ for keys,times in [(timing,timing),(subset,timing),(subset,subset)]:
     print('R2 raw, bus, normalized',*(fit(keys,times,i) for i in range(3)))
 print('Matched F scaling',100*mean(subset[8,'s3_fsdp2'])/mean(subset[32,'s3_fsdp2']))
 
-# Concatenated to the reviewed replay.py by build_supplement.py.
+# Check shard indices and replica membership in the placement designs.
 print('Planned meshes only. r(slot) denotes a symbolic global rank.')
 seen=set()
 for length, plans in proto['design'].items():

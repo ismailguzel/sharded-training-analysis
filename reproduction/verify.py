@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CONFIG = ROOT / "mn5/configs"
 S1 = ROOT / "shard-placement/shard-evidence.zip"
-S1_SHA = "a7970d0100a07af47a9eb0e95a83e4033ec852f1bd8e8b21d883ba7eb784cd9d"
+S1_SHA = "f1e56351137479df4021ee7126a2e8a0a38ca0cd4026f415526e564f82f36205"
 S2 = ROOT / "shard-placement/mn5-audit.zip"
 S2_SHA = "c9d93cda1efdb6fa5056b5a5bc7113d336147a5a20a482639ff82c186a812f84"
 
@@ -138,6 +138,24 @@ def check_archive():
         fields = ("allocation", "condition", "included", "seconds", "peak_gib")
         expected = [{k: r[k] for k in fields} for r in rows(DATA / "mn5/conditions.csv")]
         assert json.loads(archive.read("reference.json")) == expected
+        designs = json.loads((DATA / "protocol.json").read_text())["design"]
+        slots = json.loads(archive.read("slots.json"))
+        checked = 0
+        for label, ranks in slots.items():
+            series, _, length, block = label.split("-")
+            if series not in ("m16", "v16"):
+                continue
+            layouts = designs[length][int(block) - 1]["hsdp4"]
+            assert sorted(ranks) == list(range(16))
+            replicas = {}
+            for arm in ("L", "X"):
+                groups = [[ranks[slot] for slot in row] for row in layouts[arm]]
+                assert sorted(rank for row in groups for rank in row) == list(range(16))
+                replicas[arm] = [set(col) for col in zip(*groups, strict=True)]
+            assert replicas["L"] == replicas["X"]
+            checked += 1
+        assert checked == 16
+        print("Verified replica sets from the physical slots of all 16 placement allocations.")
         qwen = json.loads(archive.read("qwen27.json"))
         for row in rows(DATA / "mn5/rank0_steps.csv"):
             case = qwen[row["allocation"]][row["condition"]]
