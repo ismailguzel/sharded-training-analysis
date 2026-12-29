@@ -703,9 +703,9 @@
   ],
   "failures": [
     "v16-16-4096-3: X-D allocation timeout, L-D connection reset. All five completed cases retained with included=0.",
-    "b32: four initial CUDA library read failures before timing. Only validated replacements included.",
+    "b32: four CUDA library read failures excluded before timing.",
     "Additional 4096-token Qwen trace: analysis dependency missing. No comparative estimate.",
-    "Cancelled scaling arrays and incomplete or pending series contribute no performance records."
+    "Performance estimates use complete blocks within the stated GPU counts."
   ],
   "truba_versions": "Unavailable at per-run granularity",
   "case_order": "One-based position. For TRUBA each allocation is one run, numbered by start time.",

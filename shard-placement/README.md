@@ -1,7 +1,10 @@
-# Supplementary material S1
+# Supplementary material
 
-[Download the original combined supplement](shard-evidence.zip) for the MN5 and TRUBA study. Extract it and run `python3 -I replay.py` with Python 3.9 or later. The archive is preserved byte for byte at the original manuscript path.
+Each ZIP contains the data, a Python program, field definitions and SHA-256 checksums. Extract each into its own directory and use Python 3.10+ with assertions enabled. Both analyses run offline on a CPU.
 
-The maintained [analysis](../reproduction/), [measurements](../data/), [MN5 sources](../mn5/) and [TRUBA sources](../truba/) are organized by system. The maintained protocol explicitly labels the Gemma eight-GPU series as g8. The original archive includes those measurements.
+| Download | Command in the extracted directory | Coverage |
+| --- | --- | --- |
+| [S1 · Shard placement and system comparisons](shard-evidence.zip) | `python3 -I replay.py` | MN5 and TRUBA condition records, placement effects, timing contrasts, scaling, profiles and memory |
+| [S2 · MN5 measurement checks](mn5-audit.zip) | `python3 -I step_audit.py` | Rank timings, physical slot indices, step windows, FP32 errors, loss diagnostics and collective counts |
 
-The [original repository snapshot](https://github.com/ismailguzel/sharded-training-analysis/tree/2b4ef8a4f42c5be31a7d25d9dc476a3bfd4f8857/shard-placement) remains available for the paper citation.
+The [reproduction guide](../reproduction/) maps the outputs to the study. S2 provides the measurements underlying the MN5 summaries in S1. Both use the same allocation labels.

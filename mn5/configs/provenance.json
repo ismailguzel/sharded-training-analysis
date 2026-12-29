@@ -10,6 +10,12 @@
     "other_inputs": {
       "plan.py": "d1cd7ebb9a3ab76eaa6370b4724959e392bd570a9a8858d40fc40dd55b4846a4",
       "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+    },
+    "measurement_sha256": {
+      "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
+      "mn5/src/m16/qwen9_m16.py": "38ddd262409179790f820ca441dc7d5617f87c9f535bc87c1c35689ec1ec03df",
+      "mn5/src/m16/qwen9_mesh.py": "6f0000121fa6f1f6a6d5386bad886b681e53c6a060bbc7c30be68175cf75a2a3",
+      "mn5/configs/m16-design.json": "ab1378fde12d92fd42cc565e94b616b2734046869c5a4130c67d1431305297dc"
     }
   },
   "v16": {
@@ -23,6 +29,12 @@
     "other_inputs": {
       "plan.py": "d1cd7ebb9a3ab76eaa6370b4724959e392bd570a9a8858d40fc40dd55b4846a4",
       "config.json": "14f38c5492ffc9cbcdf808647ca0c025bb5b9b4eb737526347134d500ace6098"
+    },
+    "measurement_sha256": {
+      "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
+      "mn5/src/v16/qwen9_m16.py": "25eaebbdc9ddff69853a47d88408a4067d76dbc8c182b259d347ba7585e6bf64",
+      "mn5/src/v16/qwen9_mesh.py": "b9ac8994e16eb4ac8951735a2955edc0111d4040730800b3811928789110fffc",
+      "mn5/configs/m16-design.json": "ab1378fde12d92fd42cc565e94b616b2734046869c5a4130c67d1431305297dc"
     }
   },
   "m8": {
@@ -44,7 +56,15 @@
       "a2cb126f4f65fbee16b540f88c09512495e551d2aeaf8f90f12a99aa773146e3",
       "2576d018076d37822ac96c59a9d82d879029509c4f379a3f8fc47b5a8b5863db",
       "dcb74b11683b936cbec12499543036d8f41e048e7ce24b86503d5a89ee1d1a75"
-    ]
+    ],
+    "measurement_sha256": {
+      "mn5/src/gemma31_shard.py": "a9251b82ae3bcd740f59eb3e07359aaf2845fb5dc1d4cb3643a8e77e32988f77",
+      "mn5/src/m8/mn5_extra_design.py": "7bf6e70f929232254fbc8122c75d711137714cce5e64eea0aa058b67570a3088",
+      "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
+      "mn5/src/m8/qwen9_m16.py": "e04b69ebe372428df8f2bb49f33eae83d0f045d9d0c24ac5b6e337b56a0d73aa",
+      "mn5/src/m8/qwen9_mesh.py": "af7e3516226e262a6f90f1b956b5a91860559ef24f527e03f7b42827ac2278bb",
+      "mn5/src/m8/qwen9_wikitext.py": "89b036fb1de18d666c8a9ca1d03aa0b17348b644df1d4b619a106c472557403a"
+    }
   },
   "g8": {
     "records": 4,
@@ -65,7 +85,15 @@
       "9d38d16dbb70243c339c48a70ef863110e0b6eec32a5b19951ab43e6d0330675",
       "004cb67e728acccd99387afec78abb5b050d7b0e08cc998af9900a10c972c0c9",
       "c0401d648a563ba0f43fafff1cd938722b9934ac51c23cc7f2eca9d1548172cc"
-    ]
+    ],
+    "measurement_sha256": {
+      "mn5/src/gemma31_shard.py": "a9251b82ae3bcd740f59eb3e07359aaf2845fb5dc1d4cb3643a8e77e32988f77",
+      "mn5/src/m8/mn5_extra_design.py": "7bf6e70f929232254fbc8122c75d711137714cce5e64eea0aa058b67570a3088",
+      "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
+      "mn5/src/m8/qwen9_m16.py": "e04b69ebe372428df8f2bb49f33eae83d0f045d9d0c24ac5b6e337b56a0d73aa",
+      "mn5/src/m8/qwen9_mesh.py": "af7e3516226e262a6f90f1b956b5a91860559ef24f527e03f7b42827ac2278bb",
+      "mn5/src/m8/qwen9_wikitext.py": "89b036fb1de18d666c8a9ca1d03aa0b17348b644df1d4b619a106c472557403a"
+    }
   },
   "wiki": {
     "records": 4,
@@ -78,11 +106,34 @@
     },
     "other_inputs": {
       "plan.py": "d1cd7ebb9a3ab76eaa6370b4724959e392bd570a9a8858d40fc40dd55b4846a4"
+    },
+    "measurement_sha256": {
+      "mn5/src/wiki/gemma12_wikitext_timing.py": "6a2a45ba2d824582b0de3b7c4c86ea9abd9f06c127d03608cad5a3e476ab8cc4",
+      "mn5/src/gemma31_shard.py": "a9251b82ae3bcd740f59eb3e07359aaf2845fb5dc1d4cb3643a8e77e32988f77",
+      "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
+      "mn5/src/wiki/qwen9_mesh.py": "b9ac8994e16eb4ac8951735a2955edc0111d4040730800b3811928789110fffc",
+      "mn5/src/wiki/qwen9_wikitext.py": "20e8f882506902441ecb8935fe00883dd514996697ff4735f13c3fa11da1d941"
     }
   },
   "b16": {
     "records": 4,
     "source_sha256": {
+      "mn5/src/check_dist.py": "040dfd12a4f26cb261131a6bea5e5400a5c3330b971ec6411375af62299636fb",
+      "mn5/src/data.py": "fd7c18a769319f6dfb60b601224d0dec32b075f0986593eaef33fe3b7424d63c",
+      "mn5/src/dist_utils.py": "dd125d126090d7418fec14f667ea252f1430023c2ed181a4231de21e5da64523",
+      "mn5/src/nvml_sampler.py": "1521cba4de91ff82167dd380f66a62f847cf60f4aff66d27d6d5cb56bfd662f2",
+      "mn5/analysis/summarize_nvmon.py": "c16055738eb2ac90bd5847744f7ea39cab9a4c72bf4eef4a8853d55f0f18f01e",
+      "mn5/src/train.py": "bfc70a1b420d97dab160f37c067ebd7ec3b672e162b7b572adb0fa314f8a2bf3",
+      "mn5/configs/ds_s1_zero3.json": "13a7f0f03e783752bd9ffe0cbb1125caeff43897159046431a5f15589f4fde2a",
+      "mn5/configs/ds_s2_zero3_nooverlap.json": "d830c33afad6671253aba3d49a5d1bc1dde2450eb3d500ad060f5f85879d5631",
+      "mn5/configs/ds_s6_zero2.json": "8b9cec1196dbc39b282b9047deb6e57c2a1e70b574c7150be55526d5a940d2c8",
+      "mn5/analysis/validate_qwen.py": "8ee3c2b3279ffc39d4390c9756886ede6bb24aa1a38452aa4d22efb08847ca00"
+    },
+    "other_inputs": {
+      "common.yaml": "672827a226781627138132e2377e3a8164cc2e0936da2c2be61e5d41779097a3",
+      "config.json": "69db4eb7196bc8190813231b3018ca05d8c2e3abc7b1af19d55c157af44a9d9c"
+    },
+    "measurement_sha256": {
       "mn5/src/check_dist.py": "4eb8e5d2e2ef5c867a08973bf9de696facc9880ac32bcac5896f090ccfc43c96",
       "mn5/src/data.py": "a36c4966e86e03338c614d1899df91757fbda9b4849daac926dbf09acddfe293",
       "mn5/src/dist_utils.py": "63fb7d73c8b53866b4f59588614ced9cc36ed26fa4714b87adac080fdf5dc93f",
@@ -93,15 +144,27 @@
       "mn5/configs/ds_s2_zero3_nooverlap.json": "d830c33afad6671253aba3d49a5d1bc1dde2450eb3d500ad060f5f85879d5631",
       "mn5/configs/ds_s6_zero2.json": "8b9cec1196dbc39b282b9047deb6e57c2a1e70b574c7150be55526d5a940d2c8",
       "mn5/analysis/validate_qwen.py": "8ee3c2b3279ffc39d4390c9756886ede6bb24aa1a38452aa4d22efb08847ca00"
-    },
-    "other_inputs": {
-      "common.yaml": "672827a226781627138132e2377e3a8164cc2e0936da2c2be61e5d41779097a3",
-      "config.json": "69db4eb7196bc8190813231b3018ca05d8c2e3abc7b1af19d55c157af44a9d9c"
     }
   },
   "b32": {
     "records": 4,
     "source_sha256": {
+      "mn5/src/check_dist.py": "040dfd12a4f26cb261131a6bea5e5400a5c3330b971ec6411375af62299636fb",
+      "mn5/src/data.py": "fd7c18a769319f6dfb60b601224d0dec32b075f0986593eaef33fe3b7424d63c",
+      "mn5/src/dist_utils.py": "dd125d126090d7418fec14f667ea252f1430023c2ed181a4231de21e5da64523",
+      "mn5/src/nvml_sampler.py": "1521cba4de91ff82167dd380f66a62f847cf60f4aff66d27d6d5cb56bfd662f2",
+      "mn5/analysis/summarize_nvmon.py": "c16055738eb2ac90bd5847744f7ea39cab9a4c72bf4eef4a8853d55f0f18f01e",
+      "mn5/src/train.py": "bfc70a1b420d97dab160f37c067ebd7ec3b672e162b7b572adb0fa314f8a2bf3",
+      "mn5/configs/ds_s1_zero3.json": "13a7f0f03e783752bd9ffe0cbb1125caeff43897159046431a5f15589f4fde2a",
+      "mn5/configs/ds_s2_zero3_nooverlap.json": "d830c33afad6671253aba3d49a5d1bc1dde2450eb3d500ad060f5f85879d5631",
+      "mn5/configs/ds_s6_zero2.json": "8b9cec1196dbc39b282b9047deb6e57c2a1e70b574c7150be55526d5a940d2c8",
+      "mn5/analysis/validate_qwen.py": "8ee3c2b3279ffc39d4390c9756886ede6bb24aa1a38452aa4d22efb08847ca00"
+    },
+    "other_inputs": {
+      "common.yaml": "672827a226781627138132e2377e3a8164cc2e0936da2c2be61e5d41779097a3",
+      "config.json": "69db4eb7196bc8190813231b3018ca05d8c2e3abc7b1af19d55c157af44a9d9c"
+    },
+    "measurement_sha256": {
       "mn5/src/check_dist.py": "4eb8e5d2e2ef5c867a08973bf9de696facc9880ac32bcac5896f090ccfc43c96",
       "mn5/src/data.py": "a36c4966e86e03338c614d1899df91757fbda9b4849daac926dbf09acddfe293",
       "mn5/src/dist_utils.py": "63fb7d73c8b53866b4f59588614ced9cc36ed26fa4714b87adac080fdf5dc93f",
@@ -112,10 +175,6 @@
       "mn5/configs/ds_s2_zero3_nooverlap.json": "d830c33afad6671253aba3d49a5d1bc1dde2450eb3d500ad060f5f85879d5631",
       "mn5/configs/ds_s6_zero2.json": "8b9cec1196dbc39b282b9047deb6e57c2a1e70b574c7150be55526d5a940d2c8",
       "mn5/analysis/validate_qwen.py": "8ee3c2b3279ffc39d4390c9756886ede6bb24aa1a38452aa4d22efb08847ca00"
-    },
-    "other_inputs": {
-      "common.yaml": "672827a226781627138132e2377e3a8164cc2e0936da2c2be61e5d41779097a3",
-      "config.json": "69db4eb7196bc8190813231b3018ca05d8c2e3abc7b1af19d55c157af44a9d9c"
     }
   },
   "pilot": {
@@ -127,13 +186,17 @@
     "other_inputs": {
       "plan.py": "d1cd7ebb9a3ab76eaa6370b4724959e392bd570a9a8858d40fc40dd55b4846a4",
       "config.json": "d0883072e01861ed0b2d47be3c16c36a8e81c224c7ffaa310c6558fb3f932b05"
+    },
+    "measurement_sha256": {
+      "mn5/src/pilot/qwen9_mesh.py": "5b3957864bbd8e4cec9022e4c35436804cba7df5e503835a6e9bc52dda4270c4",
+      "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c"
     }
   },
   "p5": {
     "records": 1,
     "source_sha256": {
       "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
-      "mn5/analysis/overlap_from_nsys.py": "ba647c17a97637609ffec03e6e20e60993a4416e6a4b21c8d64a693c0d86fa4c",
+      "mn5/analysis/overlap_from_nsys.py": "00210b5e40348c9113d1a5f2a0084462febce05d95e5d076798c4fb32e664497",
       "mn5/analysis/qwen27_nsys_summary.py": "82c6ddec7c7e7f62bfb9d706d9c5adb7a72d53ee20912285f9d10de9de9734c8",
       "mn5/src/pilot/qwen9_mesh.py": "5b3957864bbd8e4cec9022e4c35436804cba7df5e503835a6e9bc52dda4270c4",
       "mn5/src/pilot/qwen9_p5.py": "2d96594fdb007f96ca7b5ec0c425337c6211793bcad77d867a7182c6b1aff63a",
@@ -141,15 +204,28 @@
     },
     "other_inputs": {
       "plan.py": "d1cd7ebb9a3ab76eaa6370b4724959e392bd570a9a8858d40fc40dd55b4846a4"
+    },
+    "measurement_sha256": {
+      "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
+      "mn5/analysis/overlap_from_nsys.py": "ba647c17a97637609ffec03e6e20e60993a4416e6a4b21c8d64a693c0d86fa4c",
+      "mn5/analysis/qwen27_nsys_summary.py": "82c6ddec7c7e7f62bfb9d706d9c5adb7a72d53ee20912285f9d10de9de9734c8",
+      "mn5/src/pilot/qwen9_mesh.py": "5b3957864bbd8e4cec9022e4c35436804cba7df5e503835a6e9bc52dda4270c4",
+      "mn5/src/pilot/qwen9_p5.py": "2d96594fdb007f96ca7b5ec0c425337c6211793bcad77d867a7182c6b1aff63a",
+      "mn5/analysis/qwen9_p5_summary.py": "3548c248698a19ea3a32a518e2b35b307827d1cb9a54a551742067243dd40125"
     }
   },
   "zero-profile": {
     "records": 1,
     "source_sha256": {
       "mn5/src/gdr_probe.py": "43c55d10e943dadc5b8eb40ab780b015b1b599d341827851b8601927c98f59a3",
-      "mn5/analysis/overlap_from_nsys.py": "ba647c17a97637609ffec03e6e20e60993a4416e6a4b21c8d64a693c0d86fa4c",
+      "mn5/analysis/overlap_from_nsys.py": "00210b5e40348c9113d1a5f2a0084462febce05d95e5d076798c4fb32e664497",
       "mn5/analysis/qwen27_nsys_summary.py": "82c6ddec7c7e7f62bfb9d706d9c5adb7a72d53ee20912285f9d10de9de9734c8"
     },
-    "other_inputs": {}
+    "other_inputs": {},
+    "measurement_sha256": {
+      "mn5/src/gdr_probe.py": "43c55d10e943dadc5b8eb40ab780b015b1b599d341827851b8601927c98f59a3",
+      "mn5/analysis/overlap_from_nsys.py": "ba647c17a97637609ffec03e6e20e60993a4416e6a4b21c8d64a693c0d86fa4c",
+      "mn5/analysis/qwen27_nsys_summary.py": "82c6ddec7c7e7f62bfb9d706d9c5adb7a72d53ee20912285f9d10de9de9734c8"
+    }
   }
 }

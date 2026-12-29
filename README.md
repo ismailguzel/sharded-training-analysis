@@ -4,14 +4,14 @@ How does the cost of spanning nodes change when replicas synchronize only at the
 
 ## Reproduce the results offline
 
-From the repository root, use Python 3.10 or later with the standard library. No GPU, network access, external data or package installation is required.
+From the repository root, use Python 3.10 or higher with the standard library. No GPU, network access, external data or package installation is required.
 
 ```sh
 python3 -I reproduction/verify.py
 python3 -I reproduction/replay.py
 ```
 
-The first command checks source versions, block orders, data integrity and agreement with the paper supplement. The second prints the full report. For a smaller download, extract [Supplementary material S1](shard-placement/shard-evidence.zip) and run `python3 -I replay.py` in the extracted directory.
+Verification checks source digests, block orders, timing windows and both supplements. Replay prints the combined results. For standalone downloads, choose [S1 for the paper tables or S2 for the MN5 step and collective checks](shard-placement/).
 
 | Study component | Design | Where to start |
 | --- | --- | --- |
@@ -26,6 +26,6 @@ Deferral reduced the cross-node to local step-time ratio in all 15 complete plac
 
 The [data guide](data/) defines the measurement windows and exclusions. The [reproduction guide](reproduction/) maps outputs to the manuscript. [CITATION.cff](CITATION.cff) describes this software. Record the Git commit with any derived analysis.
 
-The earlier TRUBA-only study has its own [archive](data/truba/legacy-truba.zip) and command, `python3 -I truba/analysis/analyze.py`. Its observations overlap with the combined study and should not be counted twice.
+Run `python3 -I truba/analysis/analyze.py` for the [TRUBA measurements](data/truba/truba-measurements.zip). This report uses the same TRUBA launches as the combined analysis. Count each launch once.
 
 The public files exclude training text, model weights, raw profiler databases, scheduler logs, private paths and physical device identifiers. Reanalysis of the recorded values is independent of GPU execution. New measurements require local cluster configuration and appropriate model and data access.

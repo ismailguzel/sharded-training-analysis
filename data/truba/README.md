@@ -7,4 +7,4 @@
 * [Volume totals](truba-volume.csv) give payload and bus-equivalent estimates. The per-rank per-step normalization divides the job total, including setup and warmup, by ranks and 80 steps. This cannot identify physical link traffic.
 * [Node matches](truba-match.csv) record whether a timing launch used the same node set as the accepted profile. The appendix checks sensitivity to this restriction.
 
-[Earlier TRUBA supplement](legacy-truba.zip) is reserved for the [legacy analysis](../../truba/analysis/analyze.py). The combined report uses the files above.
+The [TRUBA analysis](../../truba/analysis/analyze.py) reads the [TRUBA measurements](truba-measurements.zip). The combined analysis uses the CSV files above.

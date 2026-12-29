@@ -16,14 +16,14 @@ def pilot():
     order = ["L-E", "X-E", "L-D", "X-D", "FSDP2", "HSDP8-E", "HSDP8-D"]
     Random(1234).shuffle(order)
     return {
-        "status": "planning only; physical mapping and synchronization require validation",
+        "status": "Pilot design with runtime checks for mapping and synchronization",
         "model": "Qwen/Qwen3.5-9B",
         "sequence_length": 2048,
         "micro_batch": 1,
         "accumulation": 8,
         "warmup": 10,
         "measured": 10,
-        "slots": "4 * node_index + local_gpu_index; resolve actual ranks from runtime",
+        "slots": "4 * node_index + local_gpu_index. Resolve ranks at runtime.",
         "replica_all_reduce_microsteps_1_based": {"E": list(range(1, 9)), "D": [8]},
         "blocks": [
             {"order": order, "hsdp4": placement([(0, 1), (2, 3)])},

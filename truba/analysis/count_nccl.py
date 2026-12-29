@@ -1,4 +1,4 @@
-"""Read original per-rank NCCL logs. Emit type-resolved counts without modifying any input."""
+"""Read per-rank NCCL logs. Emit type-resolved counts without modifying any input."""
 import argparse
 import collections
 import gzip

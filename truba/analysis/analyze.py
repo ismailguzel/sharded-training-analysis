@@ -1,4 +1,4 @@
-"""Reproduce the main configuration table and selected descriptive comparisons from Data S1."""
+"""Reproduce the main configuration table and selected descriptive comparisons for TRUBA."""
 import argparse
 import csv
 from collections import Counter, defaultdict
@@ -84,6 +84,6 @@ def analyze(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("archive", nargs="?",
-                        default=Path(__file__).resolve().parents[2] / "data" / "truba" / "legacy-truba.zip",
+                        default=Path(__file__).resolve().parents[2] / "data" / "truba" / "truba-measurements.zip",
                         help="Path to Data S1 (defaults to the copy bundled with this repository)")
     analyze(parser.parse_args().archive)

@@ -1,6 +1,6 @@
 # MN5 analysis tools
 
-Use [the combined replay](../../reproduction/) for the public tables. The tools in this folder expect original launch files or new measurements.
+Use [the combined replay](../../reproduction/) for the public tables. The tools in this folder expect per-run input files.
 
 | Tool | Input and purpose |
 | --- | --- |

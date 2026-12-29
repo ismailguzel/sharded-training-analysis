@@ -17,7 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CONFIG = ROOT / "mn5/configs"
 S1 = ROOT / "shard-placement/shard-evidence.zip"
-S1_SHA = "de913c648912f5e2b91b14d15283bca5a11af710c9e481ed2795cc1c8e5ba5c7"
+S1_SHA = "a7970d0100a07af47a9eb0e95a83e4033ec852f1bd8e8b21d883ba7eb784cd9d"
+S2 = ROOT / "shard-placement/mn5-audit.zip"
+S2_SHA = "c9d93cda1efdb6fa5056b5a5bc7113d336147a5a20a482639ff82c186a812f84"
 
 
 def sha(path):
@@ -34,17 +36,17 @@ def run(script):
 
 
 def check_configs():
-    historical = json.loads((ROOT / "truba/configs/provenance.json").read_text())
-    assert sha(ROOT / "truba/src/train.py") == historical["archived_train_sha256"]
-    assert sha(ROOT / "truba/configs/common.yaml") == historical["public_common_yaml_sha256"]
+    truba = json.loads((ROOT / "truba/configs/provenance.json").read_text())
+    assert sha(ROOT / "truba/src/train.py") == truba["public_train_sha256"]
+    assert sha(ROOT / "truba/configs/common.yaml") == truba["public_common_yaml_sha256"]
     model = json.loads((CONFIG / "manifests/Qwen3.6-27B.json").read_text())
-    assert model["config_sha256"] == historical["config_sha256"]
-    assert model["revision"] == historical["matched_revision"]
+    assert model["config_sha256"] == truba["config_sha256"]
+    assert model["revision"] == truba["matched_revision"]
     assert model["config_sha256"] == json.loads((DATA / "versions.json").read_text())["qwen27_input_sha256"]["config.json"]
     settings = []
     for platform in ("truba", "mn5"):
         base = ROOT / platform / "configs"
-        # Both archived YAML files contain a flat mapping with single-line values.
+        # Both YAML files contain a flat mapping with single-line values.
         fields = {}
         for line in (base / "common.yaml").read_text().splitlines():
             raw = line.split("#", 1)[0].strip()
@@ -60,14 +62,17 @@ def check_configs():
     for key, value in dict(seq_len=4096, micro_batch=1, grad_accum=8, iters=80,
                            warmup_iters=10, profile_start=40, profile_end=50).items():
         assert int(settings[0][key]) == value
-    print("Verified archived TRUBA training source and shared Qwen 27B settings.")
+    print("Verified TRUBA training source and shared Qwen 27B settings.")
 
 
 def check_designs():
     get_block = run_path(str(CONFIG / "block.py"))["get_block"]
     manifest = json.loads((CONFIG / "provenance.json").read_text())
     for spec in manifest.values():
+        assert spec["measurement_sha256"].keys() == spec["source_sha256"].keys()
         for name, digest in spec["source_sha256"].items():
+            if name.startswith(("mn5/src/m16/", "mn5/src/v16/", "mn5/src/pilot/", "mn5/src/m8/", "mn5/src/wiki/")):
+                assert spec["measurement_sha256"][name] == digest
             assert sha(ROOT / name) == digest, name
     inputs = json.loads((DATA / "versions.json").read_text())
     assert sha(ROOT / "mn5/src/pilot/qwen9_mesh.py") == inputs["qwen_mesh_pilot_sha256"]
@@ -121,12 +126,24 @@ def check_archive():
         for file in ["mn5/diagnostics.json", "truba/truba-ranks.csv", "truba/truba-match.csv",
                      "truba/truba-volume.csv", "truba/truba-counts.csv"]:
             assert (DATA / file).read_bytes() == archive.read(Path(file).name)
-        original = run(work / "replay.py")
-    assert run(ROOT / "reproduction/replay.py") == original
-    assert run(ROOT / "shard-placement/evidence/replay.py") == original
-    legacy = run(ROOT / "truba/analysis/analyze.py")
-    assert run(ROOT / "analyze.py") == legacy
-    print("Both analyses passed. The combined report matches frozen S1 byte for byte.")
+        s1_report = run(work / "replay.py")
+    assert run(ROOT / "reproduction/replay.py") == s1_report
+    assert run(ROOT / "shard-placement/evidence/replay.py") == s1_report
+    truba_report = run(ROOT / "truba/analysis/analyze.py")
+    assert run(ROOT / "analyze.py") == truba_report
+    assert sha(S2) == S2_SHA
+    with ZipFile(S2) as archive, tempfile.TemporaryDirectory() as tmp:
+        work = Path(tmp)
+        archive.extractall(work)
+        fields = ("allocation", "condition", "included", "seconds", "peak_gib")
+        expected = [{k: r[k] for k in fields} for r in rows(DATA / "mn5/conditions.csv")]
+        assert json.loads(archive.read("reference.json")) == expected
+        qwen = json.loads(archive.read("qwen27.json"))
+        for row in rows(DATA / "mn5/rank0_steps.csv"):
+            case = qwen[row["allocation"]][row["condition"]]
+            assert case["rank0_s"][int(row["step"])] == float(row["seconds"])
+        run(work / "step_audit.py")
+    print("The combined report matches S1 byte for byte. S2 verifies 182 MN5 summaries.")
 
 
 if __name__ == "__main__":

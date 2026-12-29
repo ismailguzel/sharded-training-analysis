@@ -1,16 +1,6 @@
-"""Adım 0 sağlık testi: model/framework OLMADAN srun + torch + NCCL doğrulaması.
+"""Test NCCL reduction correctness and bandwidth with one process per GPU.
 
-Kullanım (2 düğüm):
-    sbatch --nodes=2 --export=ALL,STRATEGY=check,REP=0,PROFILE=0 slurm/run_cell.sbatch
-veya elle:
-    srun --nodes=2 --ntasks-per-node=4 python src/check_dist.py
-
-Doğrular:
-  1. Tüm rank'ler görülüyor mu (world size doğru mu)
-  2. NCCL all_reduce sonucu doğru mu
-  3. Büyük tensörde (1 GB) düğümler arası bant genişliği makul mü
-NCCL_DEBUG=INFO logunda 'NET/IB' seçildiğini AYRICA kontrol et — 'NET/Socket' görünüyorsa
-InfiniBand kullanılmıyor demektir (NCCL_IB_HCA / NCCL_SOCKET_IFNAME ayarla).
+Use NCCL_DEBUG=INFO to inspect the transport selected for inter-node traffic.
 """
 import os
 import time
@@ -26,14 +16,13 @@ def main():
     host = os.environ.get("SLURMD_NODENAME", "?")
     print(f"[rank {rank}/{world}] host={host} local_rank={local_rank} cuda_dev={dev}", flush=True)
 
-    # 1-2: doğruluk
     t = torch.ones(1, device="cuda") * (rank + 1)
     dist.all_reduce(t)
     expected = world * (world + 1) / 2
-    assert t.item() == expected, f"all_reduce yanlis: {t.item()} != {expected}"
+    assert t.item() == expected, f"Incorrect all_reduce result: {t.item()} != {expected}"
 
-    # 3: 1 GB all_reduce bant genişliği (5 tekrar, ilki ısınma)
-    big = torch.ones(256 * 1024 * 1024, device="cuda")  # 1 GB fp32
+    # Exclude the warmup from the bandwidth measurement.
+    big = torch.ones(256 * 1024 * 1024, device="cuda")
     for i in range(5):
         torch.cuda.synchronize()
         t0 = time.perf_counter()
@@ -47,7 +36,7 @@ def main():
 
     dist.barrier()
     if rank == 0:
-        print("CHECK OK: srun + torch.distributed + NCCL calisiyor.", flush=True)
+        print("srun, torch.distributed and NCCL checks passed.", flush=True)
     dist.destroy_process_group()
 
 

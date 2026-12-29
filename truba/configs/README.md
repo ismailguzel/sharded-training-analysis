@@ -13,6 +13,6 @@
 
 [train.py](../src/train.py) constructs the PyTorch meshes and sets DeepSpeed micro-batch size and accumulation from common.yaml. The PyTorch runs synchronize each microstep. For each launch retain zero-based steps 10–39 and 50–79. The separate ten-step trace spans 40–49.
 
-## Historical source check
+## Source and model identity
 
-The [source record](provenance.json) identifies the archived training code, original configuration and public configuration. The training source matches the historical copy byte for byte. The YAML retains the settings, replaces the machine path and drops comments. The archived model configuration matched [this Qwen revision](https://huggingface.co/Qwen/Qwen3.6-27B/blob/1b559cf7215ebe67ff10758e14f6293ba883223b/config.json) retrospectively. Individual TRUBA runs did not log a model hash.
+The [source record](provenance.json) lists SHA-256 digests for the measurement files and the public files. English documentation and messages affect source digests. The YAML uses a portable model path. Its training settings match those in the measurement configuration. The model configuration digest matches [this Qwen revision](https://huggingface.co/Qwen/Qwen3.6-27B/blob/1b559cf7215ebe67ff10758e14f6293ba883223b/config.json). Individual TRUBA launches lack model digests.

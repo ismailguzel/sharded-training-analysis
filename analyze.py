@@ -1,4 +1,4 @@
-"""Compatibility entry point for the previous repository layout."""
+"""Compute the TRUBA configuration summaries and volume fits."""
 from pathlib import Path
 from runpy import run_path
 

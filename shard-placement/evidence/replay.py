@@ -1,4 +1,4 @@
-"""Compatibility entry point for the previous repository layout."""
+"""Run the combined MN5 and TRUBA analysis from a repository checkout."""
 from pathlib import Path
 from runpy import run_path
 

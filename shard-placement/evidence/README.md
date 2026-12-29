@@ -1,3 +1,3 @@
-# Analysis entry point
+# Combined results
 
-The original command `python3 -I replay.py` still works inside this directory in a full checkout. See [data definitions](../../data/) and [reproduction instructions](../../reproduction/). For an independent offline copy, download [the frozen supplement](../shard-evidence.zip).
+Run `python3 -I replay.py` from this directory in a full checkout. The script reads the [MN5 and TRUBA data](../../data/) through the [combined analysis](../../reproduction/replay.py). See the [reproduction guide](../../reproduction/) for report definitions.

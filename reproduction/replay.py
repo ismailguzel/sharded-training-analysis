@@ -28,7 +28,7 @@ def rows(name):
         with (root/platform/name).open(newline='') as f:
             result.extend(csv.DictReader(f))
     if name == 'conditions.csv':
-        # The four Gemma scale blocks were appended after TRUBA in the frozen archive.
+        # Use the S1 reporting order for Gemma scale blocks.
         result.sort(key=lambda row: row['series'] == 'g8')
     return result
 
@@ -173,7 +173,7 @@ for k in ('parameter_max_error','gradient_max_error','relative_update_error'):
     print('FP32',k,max(v[k] for v in diag['qwen_fp32']))
 print('Gemma FP32',read('versions.json')['preflight']['gemma']['fp32'])
 
-# Historical TRUBA campaign. Join distinct launches only by configuration and scale.
+# Join distinct launches only by configuration and scale.
 matched = {r['allocation'] for r in rows('truba-match.csv') if int(r['same_nodes'])}
 timing, subset, kernels, calls = [defaultdict(list) for _ in range(4)]
 def cell(r):

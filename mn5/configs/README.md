@@ -1,8 +1,8 @@
 # Design and input files
 
-Use [block.py](block.py) from any directory to select one of four one-based blocks. The selector reads [m16-design.json](m16-design.json) for both 16-GPU families. The model label in that historical JSON identifies the original Qwen design. Gemma used the same length-specific order and mesh with its own model flag. [The eight-GPU generator](../src/m8/mn5_extra_design.py) produces separate Qwen and Gemma JSON files. Only m16 and v16 allow length 2048.
+Use [block.py](block.py) from any directory to select one of four one-based blocks. The selector reads [m16-design.json](m16-design.json) for both 16-GPU families. The JSON identifies Qwen. Gemma uses the same length-specific order and mesh with its own model flag. [The eight-GPU generator](../src/m8/mn5_extra_design.py) produces separate Qwen and Gemma JSON files. Only m16 and v16 allow length 2048.
 
-For Qwen 27B, [the order matrix](qwen27.json) identifies the four measured strategies. F and H use PyTorch. A and K load [ZeRO-3 on](ds_s1_zero3.json) and [ZeRO-3 off](ds_s2_zero3_nooverlap.json). ZeRO-2 is present in the archived training bundle and was outside the MN5 timing comparison. The common settings use one sequence, eight microsteps, 80 updates, ten warmups and a held-out window of ten steps.
+For Qwen 27B, [the order matrix](qwen27.json) identifies the four measured strategies. F and H use PyTorch. A and K load [ZeRO-3 on](ds_s1_zero3.json) and [ZeRO-3 off](ds_s2_zero3_nooverlap.json). The ZeRO-2 configuration is outside the MN5 comparison. The common settings use one sequence, eight microsteps, 80 updates, ten warmups and a held-out window of ten steps.
 
 ## Input preparation for WikiText-103
 
@@ -29,9 +29,9 @@ Check the article order and Gemma token file hashes against wiki.json. In a priv
 
 [provenance.json](provenance.json) groups the input records by series. The 36 timing records cover 16 placement blocks, eight scale checks, four WikiText blocks and eight Qwen 27B blocks. The separate pilot and profile records cover three Qwen pilot allocations, P5 and the short 27B profile. One placement block failed before completing all cases.
 
-* source_sha256 maps the exact public source paths to digests checked against recorded inputs.
+* measurement_sha256 identifies the files recorded at launch. source_sha256 identifies the public files. English documentation and messages affect the Qwen 27B source digests. The placement and timing modules for 9B and 12B match their launch digests.
 * block_design_sha256 gives the four eight-GPU JSON digests in block order for each model.
-* other_inputs lists original hashes for externally supplied model configurations, the site-specific common.yaml and the complete internal plan.py where recorded. The public [plan.py](../src/plan.py) contains the original placement and pilot functions. The internal scheduler template generator is omitted. The public common.yaml differs only in the local model path.
+* other_inputs lists hashes for externally supplied model configurations, the site-specific common.yaml and the complete internal plan.py where recorded. The public [plan.py](../src/plan.py) contains the placement and pilot functions. The internal scheduler template generator is omitted. The public common.yaml uses a portable model path and the measured training settings.
 * Runtime records, model weights, node maps and private launcher files are outside this manifest. The public manifests contain only the model ID and pinned revision needed by the readers.
 
-The [Qwen 27B reference manifest](manifests/Qwen3.6-27B.json) pins a configuration with the same SHA-256 as the B16 and B32 inputs. It also matches the [TRUBA archive](../../truba/configs/provenance.json). The synthetic 27B series use the same text architecture and workload settings across systems. Their peak memory counters have different reset points.
+The [Qwen 27B reference manifest](manifests/Qwen3.6-27B.json) pins a configuration with the same SHA-256 as the B16 and B32 inputs. It also matches the [TRUBA configuration](../../truba/configs/provenance.json). The synthetic 27B series use the same text architecture and workload settings across systems. Their peak memory counters have different reset points.

@@ -1,9 +1,4 @@
-"""pynvml tabanlı arka plan telemetri örnekleyicisi (DCGM kullanılmaz).
-
-Her düğümde yalnızca local_rank==0 süreci başlatır; düğümdeki TÜM GPU'ları örnekler.
-Çıktı: CSV (timestamp, gpu, util%, mem_used_MB, power_W, nvlink_tx_KBps, nvlink_rx_KBps).
-NVLink sayaçları sürücü sürümüne göre erişilemeyebilir; o durumda -1 yazılır (analizde maskelenir).
-"""
+"""Sample GPU telemetry in a background thread using pynvml."""
 import csv
 import threading
 import time
@@ -32,7 +27,7 @@ class NvmlSampler:
         handles = [nv.nvmlDeviceGetHandleByIndex(i) for i in range(n)]
 
         def nvlink_kbps(h, counter):
-            # NVML field API: sürüm desteklemiyorsa -1 döner.
+            # Use -1 for an unsupported NVML field.
             try:
                 fid = (nv.NVML_FI_DEV_NVLINK_THROUGHPUT_DATA_TX
                        if counter == "tx" else nv.NVML_FI_DEV_NVLINK_THROUGHPUT_DATA_RX)

@@ -12,11 +12,11 @@ python3 -I configs/block.py wiki 4096 3
 python3 -I configs/block.py b32 4096 4
 ```
 
-Each command prints JSON. Use one block per allocation, run its conditions in the listed order and launch a fresh process group per condition. The historical 4,096-token v16 block 3 is incomplete. Keep its five surviving records out of estimates.
+Each command prints JSON. Use one block per allocation, run its conditions in the listed order and launch a fresh process group per condition. Block 3 of v16 at 4,096 tokens lacks X-D and L-D. Keep its five surviving records out of estimates.
 
-| Series | Entry point | Inputs specific to this version |
+| Series | Entry point | Inputs |
 | --- | --- | --- |
-| m16 | [Qwen 9B](src/m16/qwen9_m16.py) | 16 GPUs, 2,048 or 4,096. This version takes no family flag |
+| m16 | [Qwen 9B](src/m16/qwen9_m16.py) | 16 GPUs, 2,048 or 4,096. Omit the family flag |
 | v16 | [Gemma 12B](src/v16/qwen9_m16.py) | Same planned orders and layouts, with `--family gemma12` |
 | m8, g8 | [Scale checks](src/m8/qwen9_m16.py) | Eight GPUs, 4,096. Set `--family qwen9` or `--family gemma12` |
 | wiki | [Gemma WikiText timing](src/wiki/gemma12_wikitext_timing.py) | 16 GPUs, 4,096. See [input preparation](configs/) |
@@ -24,9 +24,9 @@ Each command prints JSON. Use one block per allocation, run its conditions in th
 
 ## Measurement environment
 
-GPU source files are preserved for inspection and controlled reruns. Distributed execution requires CUDA, NCCL and one process per GPU. Preflights recorded Python 3.12.3, NVIDIA PyTorch 26.06 and Transformers 5.14.1. The measurement code uses FSDP2, including ordered groups and replica-only all-reduce control. Other dependencies include PyYAML, DeepSpeed for ZeRO, and NumPy, PyArrow and safetensors for the text and checkpoint paths. [Version records](../data/versions.json) distinguish preflights from exact run environments.
+Distributed execution requires CUDA, NCCL and one process per GPU. Preflights recorded Python 3.12.3, NVIDIA PyTorch 26.06 and Transformers 5.14.1. The measurement code uses FSDP2, including ordered groups and replica-only all-reduce control. Other dependencies include PyYAML, DeepSpeed for ZeRO, and NumPy, PyArrow and safetensors for the text and checkpoint paths. [Version records](../data/versions.json) distinguish preflights from exact run environments.
 
-The pilot, m16, v16, m8 and wiki directories contain different historical files with identical basenames. Execute the chosen file directly so that Python resolves sibling imports first. Add only shared helpers to the search path.
+Each [experiment directory](src/) contains the helper modules for its model and mesh. Execute the chosen file directly so that Python resolves sibling imports first. Add only shared helpers to the search path.
 
 ```sh
 export PYTHONPATH="$PWD/src"
@@ -38,10 +38,10 @@ The site launcher supplies MASTER_ADDR, MASTER_PORT, SLURM_PROCID, SLURM_LOCALID
 
 For m16, v16, m8 and g8, save a single block from [block.py](configs/block.py) as design.json. The per-process arguments are `--model MODEL_DIR --nodes NODES_FILE --design DESIGN_JSON --case CASE --output CASE_JSON` plus the applicable family flag. Use the model directory containing the pinned config.json. The measurement uses synthetic inputs and random initialization. Each result file is written by rank zero. [Eight-GPU validation](src/m8/mn5_extra_design.py) also expects case-status.tsv with a header and one case and PASS field per row in block order.
 
-For b16 and b32, [common.yaml](configs/common.yaml) expects the Qwen3.6-27B configuration at /model/Qwen3.6-27B. Only the machine-specific model path was replaced. The per-process arguments are `--strategy STRATEGY --config configs/common.yaml --out OUTPUT`. Use a strategy from qwen27.json. The script records setup memory, resets the peak allocator counters and logs rank-zero step boundaries. DeepSpeed overlap is independent of the replica schedule in m16 and v16.
+For b16 and b32, [common.yaml](configs/common.yaml) expects the Qwen3.6-27B configuration at /model/Qwen3.6-27B. Set the path to the local model mount. The per-process arguments are `--strategy STRATEGY --config configs/common.yaml --out OUTPUT`. Use a strategy from qwen27.json. The script records setup memory, resets the peak allocator counters and logs rank-zero step boundaries. DeepSpeed overlap is independent of the replica schedule in m16 and v16.
 
-## Diagnostics and version boundaries
+## Diagnostics and source identity
 
-[Profile readers and validation tools](analysis/) work on original run directories. [Pilot code](src/pilot/) includes the reduced Qwen check and the P5 collective audit. The Gemma compatibility check uses [gemma12_dist.py](src/gemma12_dist.py) with `--helpers src/pilot`. gemma31_shard.py provides shared tensor-loading helpers. Code paths for other model sizes supply no measurements to this release.
+[Profile readers and validation tools](analysis/) work on per-run files. [Pilot code](src/pilot/) includes the reduced Qwen check and the P5 collective audit. The Gemma compatibility check uses [gemma12_dist.py](src/gemma12_dist.py) with `--helpers src/pilot`. gemma31_shard.py provides shared tensor-loading helpers. The timing results cover 9B, 12B and 27B models.
 
-The [source manifest](configs/provenance.json) separates each series by its input hashes. A matching digest identifies the source supplied to a launch. It cannot certify historical rank placement, numerical agreement across all BF16 updates or replay the original system load.
+The [source manifest](configs/provenance.json) separates each series by its input hashes. The [S2 audit](../shard-placement/mn5-audit.zip) includes physical slot indices for 28 allocations and group membership for the Qwen profile. Endpoint losses provide a limited BF16 diagnostic.

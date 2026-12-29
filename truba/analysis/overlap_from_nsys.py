@@ -1,13 +1,7 @@
-"""Çalışmanın metodolojik çekirdeği: nsys SQLite → overlap ayrıştırması.
+"""Measure overlap between NCCL and other GPU kernels in an Nsight Systems SQLite export.
 
-Her rank izinden compute (C) ve iletişim (K) kernel aralıklarını çıkarır:
-    overlapped = |K ∩ C|,  exposed = |K \\ C|,  overlap_efficiency = |K ∩ C| / |K|
-    idle = pencere - |C ∪ K|
-
-Kullanım (HPC'de, nsys export sonrası):
-    nsys export --type sqlite results/s1_zero3/4n/rep1/nsys_rank0.nsys-rep
-    python analysis/overlap_from_nsys.py results/s1_zero3/4n/rep1
-Çıktı: aynı dizine overlap_rank<i>.json (küçük dosya — geri senkronize edilir).
+Merge intervals within each class to count concurrent kernels only once.
+Exposed time is the duration of the NCCL union outside the intersection.
 """
 import glob
 import json
@@ -15,11 +9,11 @@ import os
 import sqlite3
 import sys
 
-COMM_MARKERS = ("nccl",)  # ncclDevKernel_*, ncclKernel_* → iletişim; gerisi compute
+COMM_MARKERS = ("nccl",)
 
 
 def merge_intervals(iv):
-    """Sıralı olmayan (start,end) listesini birleşik ayrık aralıklara indirger."""
+    """Merge unordered intervals into disjoint spans."""
     if not iv:
         return []
     iv = sorted(iv)
@@ -37,7 +31,7 @@ def total(iv):
 
 
 def intersect(a, b):
-    """İki birleşik aralık listesinin kesişim toplamı (iki işaretçi)."""
+    """Compute total intersection duration with two pointers."""
     i = j = 0
     tot = 0
     while i < len(a) and j < len(b):
@@ -53,10 +47,9 @@ def intersect(a, b):
 
 
 def kernels_from_sqlite(path):
-    """(start_ns, end_ns, name) — CUPTI kernel kayıtları."""
+    """Yield CUPTI kernel start and end times in nanoseconds and the kernel name."""
     con = sqlite3.connect(path)
-    # nsys şemasında kernel adı StringIds üzerinden çözülür; sürüme göre kolon
-    # demangledName veya shortName olabilir — ikisini de dene.
+    # Resolve kernel names through StringIds using the available name column.
     for name_col in ("demangledName", "shortName"):
         try:
             rows = con.execute(
@@ -68,7 +61,7 @@ def kernels_from_sqlite(path):
         except sqlite3.OperationalError:
             continue
     con.close()
-    raise RuntimeError(f"{path}: kernel tablosu okunamadı — nsys şemasını kontrol et")
+    raise RuntimeError(f"{path}: Cannot read kernel table. Check the Nsight Systems schema.")
 
 
 def analyze_rank(sqlite_path):
@@ -78,7 +71,7 @@ def analyze_rank(sqlite_path):
         (comm if any(m in name.lower() for m in COMM_MARKERS) else comp).append((start, end))
     C, K = merge_intervals(comp), merge_intervals(comm)
     if not K and not C:
-        raise RuntimeError(f"{sqlite_path}: hiç kernel yok — capture-range çalışmamış olabilir")
+        raise RuntimeError(f"{sqlite_path}: No kernels found. Check the capture range.")
 
     window = (min(iv[0][0] for iv in (C, K) if iv),
               max(iv[-1][1] for iv in (C, K) if iv))
@@ -101,10 +94,9 @@ def analyze_rank(sqlite_path):
 
 def main():
     run_dir = sys.argv[1]
-    # nsys sürümüne göre çıktı adı değişebilir (nsys_rank0.sqlite / nsys_rank0.nsys-rep.sqlite):
     sqlites = sorted(glob.glob(os.path.join(run_dir, "*.sqlite")))
     if not sqlites:
-        sys.exit(f"{run_dir}: .sqlite yok — önce 'nsys export --type sqlite <rep>' çalıştır")
+        sys.exit(f"{run_dir}: No SQLite export found. Run 'nsys export --type sqlite <rep>'.")
     import re
     for i, sq in enumerate(sqlites):
         res = analyze_rank(sq)

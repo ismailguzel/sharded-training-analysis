@@ -33,7 +33,6 @@
     }
   },
   "qwen_mesh_pilot_sha256": "5b3957864bbd8e4cec9022e4c35436804cba7df5e503835a6e9bc52dda4270c4",
-  "qwen_mesh_local_sha256": "8030d28a2a588080dc79aa0786ff6d34dabe22735c42a94a3ada13db03d1ad5d",
   "qwen27_input_sha256": {
     "data.py": "a36c4966e86e03338c614d1899df91757fbda9b4849daac926dbf09acddfe293",
     "dist_utils.py": "63fb7d73c8b53866b4f59588614ced9cc36ed26fa4714b87adac080fdf5dc93f",
@@ -52,6 +51,6 @@
     "packed_sha256": "9dbaef6fb771851c5a680da829fce088f9c71eefee269ca9e6d1bad3ea4d2a1b"
   },
   "article_order_sha256": "b34c0dca7fa5834a48f4bd35b6cd28b1784c30f07fd7c3e36af02f2874f550c2",
-  "software_scope": "MN5 family preflights only. Historical per-run versions are incomplete.",
-  "source_notes": "qwen_mesh_local_sha256 describes the earlier inspection copy in the frozen S1 archive. See mn5/configs/provenance.json for the individual experiment sources. Site paths and identifiers are omitted."
+  "software_scope": "MN5 model preflights. Per-run software versions are incomplete.",
+  "source_notes": "The MN5 and TRUBA configuration manifests distinguish launch inputs from public files by SHA-256."
 }

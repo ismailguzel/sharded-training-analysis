@@ -1,9 +1,4 @@
-"""Sentetik veri: sabit seed'li rastgele tokenlar.
-
-Performans karakterizasyonu için gerçek korpus gerekmez; sentetik veri data-loader
-gürültüsünü ölçümden tamamen çıkarır. Tüm rank'ler farklı, fakat deterministik veri görür
-(seed = base_seed * 1000 + rank), böylece tekrarlar birebir aynı iş yükünü koşar.
-"""
+"""Generate deterministic token batches with a separate CPU random stream for each rank."""
 import torch
 
 

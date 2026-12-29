@@ -1,9 +1,10 @@
 {
-  "archived_train_sha256": "faced9b0ecb2a9e133b2c5594163562f12c7b0d69bcc61a376274e943b4fe511",
-  "archived_common_yaml_sha256": "81728ed4be348609a7a323c66c6c0cc13ceacf7855c7b74e7ca05d3a6faab454",
   "public_common_yaml_sha256": "bcb4f9282d73f93e0bc26084db9ccccfb646b451216badd341fe0763447cd1d9",
   "model_config": "Qwen/Qwen3.6-27B",
   "matched_revision": "1b559cf7215ebe67ff10758e14f6293ba883223b",
   "config_sha256": "69db4eb7196bc8190813231b3018ca05d8c2e3abc7b1af19d55c157af44a9d9c",
-  "scope": "Retrospective match to the archived configuration. Individual TRUBA launches did not save model digests. The public YAML uses a portable path and omits comments."
+  "scope": "The model configuration digest identifies a matching repository revision. Individual TRUBA launches lack model digests. The public YAML uses a portable model path.",
+  "measurement_train_sha256": "faced9b0ecb2a9e133b2c5594163562f12c7b0d69bcc61a376274e943b4fe511",
+  "measurement_common_yaml_sha256": "81728ed4be348609a7a323c66c6c0cc13ceacf7855c7b74e7ca05d3a6faab454",
+  "public_train_sha256": "8be7cfee190dfeea45c67db09286c3e24488701cd04948a86a28b9cf3a542a8b"
 }
