@@ -13,3 +13,9 @@
 L and X denote local and cross-node four-GPU shard groups. E synchronizes replicas on every microstep and D on the eighth. Both schedules reduce within shards on every microstep. FSDP2 denotes full sharding. HSDP8 uses contiguous groups of eight. For 27B, F is full sharding, H is HSDP-8 E, A and K are ZeRO-3 with overlap enabled and disabled.
 
 The [designs](../../mn5/configs/) preserve the planned orders. Each wiki window has 5,120 packed sequences. No separate effect of text or initial weights is identified. The placement estimates include complete blocks only.
+
+## Nsight Systems
+
+The [exposure table](nsight-exposure.csv) lists four complete profiling allocations. Each condition covers two optimizer steps on 16 GPUs. The [offline analysis](../../reproduction/replay_nsight.py) reads [S3](../../shard-placement/nsight-mn5.zip), including 192 rank summaries at 4,096 tokens and the Qwen 2,048-token aggregate from S1.
+
+Each schedule has a placement penalty X minus L. The last three columns give the change in that penalty under deferral for NCCL kernel time, overlap with other kernels and exposed NCCL time. For each of the three 4,096-token captures, deferral increased the NCCL penalty while the overlap penalty increased by more. Exposure therefore increased less under deferral. Profile allocations are separate from the unprofiled timing blocks.

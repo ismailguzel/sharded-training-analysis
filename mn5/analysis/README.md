@@ -10,3 +10,5 @@ Use [the combined replay](../../reproduction/) for the public tables. The tools 
 | [summarize_nvmon.py](summarize_nvmon.py) | Matches device samples to rank-zero timestamp windows for one run |
 
 The Qwen P5 profile uses steps 5 and 6 with audit step 7. The short 27B profile uses steps 10 and 11. Both use zero-based step numbers. These diagnostic runs are separate from the timing blocks. Physical identifiers from new runs should remain private.
+
+For the 4,096-token runs use the [Qwen and Gemma profile reader](../src/profile4096/qwen9_p5_summary.py) with the layout number from the [profile design](../src/profile4096/). The public [S3 analysis](../../reproduction/replay_nsight.py) runs without Nsight Systems or GPUs.

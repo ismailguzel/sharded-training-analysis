@@ -27,9 +27,9 @@ Check the article order and Gemma token file hashes against wiki.json. In a priv
 
 ## Source provenance
 
-[provenance.json](provenance.json) groups the input records by series. The 36 timing records cover 16 placement blocks, eight scale checks, four WikiText blocks and eight Qwen 27B blocks. The separate pilot and profile records cover three Qwen pilot allocations, P5 and the short 27B profile. One placement block failed before completing all cases.
+[provenance.json](provenance.json) groups the input records by series. The 36 timing records cover 16 placement blocks, eight scale checks, four WikiText blocks and eight Qwen 27B blocks. The separate pilot and profile records cover three Qwen pilot allocations, the 2,048-token Qwen trace, three 4,096-token allocations for Qwen 9B and Gemma 12B, and the short 27B profile. One placement block failed before completing all cases.
 
-* measurement_sha256 identifies the files recorded at launch. source_sha256 identifies the public files. English documentation and messages affect the Qwen 27B source digests. The placement and timing modules for 9B and 12B match their launch digests.
+* measurement_sha256 identifies the files recorded at launch. source_sha256 identifies the public files. English documentation and messages affect the Qwen 27B training and Nsight interval reader digests. The placement and timing modules for 9B and 12B match their launch digests.
 * block_design_sha256 gives the four eight-GPU JSON digests in block order for each model.
 * other_inputs lists hashes for externally supplied model configurations, the site-specific common.yaml and the complete internal plan.py where recorded. The public [plan.py](../src/plan.py) contains the placement and pilot functions. The internal scheduler template generator is omitted. The public common.yaml uses a portable model path and the measured training settings.
 * Runtime records, model weights, node maps and private launcher files are outside this manifest. The public manifests contain only the model ID and pinned revision needed by the readers.

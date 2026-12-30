@@ -8,3 +8,5 @@ Use the [entry points and arguments](../README.md) for the desired series. Each 
 * [train.py](train.py) runs the Qwen 27B comparison. The [training configurations](../configs/) define the DeepSpeed overlap settings.
 
 The [measurement manifest](../configs/provenance.json) gives SHA-256 digests by series. The [audit data](../../shard-placement/) contain anonymous slot indices and separate profile records.
+
+[profile4096](profile4096/) captures the four placement and schedule conditions on Qwen 9B and Gemma 12B. The launch digests are in [provenance.json](../configs/provenance.json).

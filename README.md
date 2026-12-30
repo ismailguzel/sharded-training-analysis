@@ -9,14 +9,16 @@ From the repository root, use Python 3.10 or higher with the standard library. N
 ```sh
 python3 -I reproduction/verify.py
 python3 -I reproduction/replay.py
+python3 -I reproduction/replay_nsight.py
 ```
 
-Verification checks source digests, block orders, timing windows and both supplements. Replay prints the combined results. For standalone downloads, choose [S1 for the paper tables or S2 for the MN5 step and collective checks](shard-placement/).
+Verification checks all three [supplements](shard-placement/), source digests, block orders and timing windows. The two analyses report the timing comparisons and the Nsight Systems contrasts.
 
 | Study component | Design | Where to start |
 | --- | --- | --- |
 | MN5, Qwen 9B and Gemma 12B | Four-GPU shards, two layouts and two replica schedules on 16 H100 GPUs | [MN5 code](mn5/) and [MN5 data](data/mn5/) |
 | MN5, scale and workload checks | Four eight-GPU allocations per model and four separate 16-GPU Gemma WikiText-103 allocations | [Designs](mn5/configs/) and [analysis guide](reproduction/) |
+| MN5, Nsight Systems | One Qwen 9B capture at each length and two Gemma 12B captures at 4,096 tokens, each with four conditions | [Exposure table](data/mn5/nsight-exposure.csv) and [S3](shard-placement/nsight-mn5.zip) |
 | TRUBA, Qwen 27B | 51 timing launches and 17 separate profiles on 8, 16 and 32 H200 GPUs | [TRUBA code](truba/) and [TRUBA data](data/truba/) |
 | Cross-system comparison | Matched Qwen 27B workload at 16 and 32 GPUs, with different allocation designs | [MN5 configuration](mn5/configs/qwen27.json) and [metric definitions](data/) |
 

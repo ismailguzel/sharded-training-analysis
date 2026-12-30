@@ -113,6 +113,27 @@ def check_designs():
     print("Verified 51 TRUBA timings, 17 profiles and 328 rank records.")
 
 
+def check_profiles():
+    archive = ROOT / "shard-placement/nsight-mn5.zip"
+    assert sha(archive) == "9e5d7b24f9ff21e937ac0296f391d1c079e13fbf1b730856d970b4a580484ddb"
+    manifest = json.loads((CONFIG / "provenance.json").read_text())
+    layouts = run_path(str(ROOT / "mn5/src/plan.py"))["pilot"]()["blocks"]
+    with ZipFile(archive) as z, tempfile.TemporaryDirectory() as tmp:
+        z.extractall(tmp)
+        assert z.read("exposure.csv") == (DATA / "mn5/nsight-exposure.csv").read_bytes()
+        assert json.loads(z.read("qwen2048.json")) == json.loads((DATA / "mn5/diagnostics.json").read_text())["qwen"]
+        digests = json.loads(z.read("launch_digests.json"))
+        for name, spec in json.loads(z.read("designs.json")).items():
+            assert spec["mesh"] == layouts[spec["layout"] - 1]["hsdp4"]
+            group = manifest["profile4096-" + name.split("-")[0]]
+            inputs = {Path(k).name: v for k, v in group["measurement_sha256"].items()}
+            assert inputs | group["other_inputs"] == digests[name]
+        script = ROOT / "reproduction/replay_nsight.py"
+        assert z.read(script.name) == script.read_bytes()
+        assert run(script) == run(Path(tmp) / script.name)
+    print("Verified S3, 192 rank summaries and four exposure contrasts.")
+
+
 def check_archive():
     assert sha(S1) == S1_SHA
     with ZipFile(S1) as archive, tempfile.TemporaryDirectory() as tmp:
@@ -175,3 +196,4 @@ if __name__ == "__main__":
     check_configs()
     check_designs()
     check_archive()
+    check_profiles()

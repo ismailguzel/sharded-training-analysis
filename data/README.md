@@ -16,3 +16,5 @@ For 9B and 12B, average the rank maximum at each of 30 measured updates after te
 Aggregate times use geometric means on MN5 and arithmetic means on TRUBA. Global input tokens/s equals eight microsteps times GPUs times sequence length divided by aggregate seconds. Divide by GPU count for the per-GPU rate. Weak-scaling efficiency is 100 times reference time divided by target time at constant work per GPU. Different GPU counts use separate allocations.
 
 [Protocol](protocol.json) records planned meshes, data windows and exclusions. [Versions](versions.json) records software preflights and source metadata. [Checksums](SHA256SUMS) cover the split data. The paper's [S1 archive](../shard-placement/shard-evidence.zip) combines the rows from both platforms. [S2](../shard-placement/mn5-audit.zip) contains the MN5 timing arrays and diagnostic records.
+
+[S3](../shard-placement/nsight-mn5.zip) reproduces the [exposed NCCL time contrasts](mn5/nsight-exposure.csv) in seconds per captured step. Each profile contributes one allocation-level contrast.

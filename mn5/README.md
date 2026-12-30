@@ -44,4 +44,6 @@ For b16 and b32, [common.yaml](configs/common.yaml) expects the Qwen3.6-27B conf
 
 [Profile readers and validation tools](analysis/) work on per-run files. [Pilot code](src/pilot/) includes the reduced Qwen check and the P5 collective audit. The Gemma compatibility check uses [gemma12_dist.py](src/gemma12_dist.py) with `--helpers src/pilot`. gemma31_shard.py provides shared tensor-loading helpers. The timing results cover 9B, 12B and 27B models.
 
-The [source manifest](configs/provenance.json) separates each series by its input hashes. The [S2 audit](../shard-placement/mn5-audit.zip) includes physical slot indices for 28 allocations and group membership for the Qwen profile. Endpoint losses provide a limited BF16 diagnostic.
+The [source manifest](configs/provenance.json) separates each series by its input hashes. The [S2 audit](../shard-placement/mn5-audit.zip) includes physical slot indices for 28 allocations and group membership for the 2,048-token Qwen profile. Endpoint losses provide a limited BF16 diagnostic.
+
+The [4,096-token profile code](src/profile4096/) covers Qwen 9B and Gemma 12B. The [S3 analysis](../reproduction/replay_nsight.py) compares kernel exposure and checks the logical collectives of each schedule.
