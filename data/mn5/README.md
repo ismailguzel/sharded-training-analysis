@@ -5,7 +5,7 @@
 | Series | Workload | Allocations and scope |
 | --- | --- | --- |
 | m16 | Qwen 9B, 16 GPUs | Four complete blocks each at 2,048 and 4,096 tokens |
-| v16 | Gemma 12B, 16 GPUs | Four complete blocks at 2,048 and three at 4,096. All five surviving cases from block 3 at 4,096 have included=0 |
+| v16 | Gemma 12B, 16 GPUs | Four complete blocks at each length. The five cases in v16-16-4096-3x have included=0. The complete block v16-16-4096-3 uses a separate allocation |
 | m8, g8 | Qwen 9B and Gemma 12B, 8 GPUs | Four blocks per model at 4,096, FSDP2 and local HSDP-4 E/D |
 | wiki | Gemma 12B, 16 GPUs | Four paired blocks at 4,096. Real text and released weights change together relative to synthetic tokens and random weights |
 | b16, b32 | Qwen 27B | Four complete blocks at each scale. The [S2 audit](../../shard-placement/mn5-audit.zip) covers all 80 rank-zero steps at both scales |
@@ -19,3 +19,5 @@ The [designs](../../mn5/configs/) preserve the planned orders. Each wiki window 
 The [exposure table](nsight-exposure.csv) lists four complete profiling allocations. Each condition covers two optimizer steps on 16 GPUs. The [offline analysis](../../reproduction/replay_nsight.py) reads [S3](../../shard-placement/nsight-mn5.zip), including 192 rank summaries at 4,096 tokens and the Qwen 2,048-token aggregate from S1.
 
 Each schedule has a placement penalty X minus L. The last three columns give the change in that penalty under deferral for NCCL kernel time, overlap with other kernels and exposed NCCL time. For each of the three 4,096-token captures, deferral increased the NCCL penalty while the overlap penalty increased by more. Exposure therefore increased less under deferral. Profile allocations are separate from the unprofiled timing blocks.
+
+[S4](../../shard-placement/qwen27-paired.zip) stores the Qwen 27B placement and workload trials separately from the B16 and B32 rank-zero measurements.

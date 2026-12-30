@@ -70,7 +70,7 @@ for r in rows('conditions.csv'):
     block, k = r['allocation'],r['condition']
     t, peak = float(r['seconds']),float(r['peak_gib'])
     if r['included']=='0':
-        assert block=='v16-16-4096-3'
+        assert block=='v16-16-4096-3x'
         continue
     if name in ('truba','b16'):
         logrows = steps.pop((block,k))
@@ -130,7 +130,7 @@ for key,allocations in groups.items():
         threshold('L-D/F',ratios(b,'L-D','FSDP2'))
         if name=='v16' and length==4096:
             keep=[r for label,r in allocations.items() if not label.endswith('-4')]
-            assert len(keep)==2
+            assert len(keep)==3
             for c in ('L-E','L-D'):
                 print('Omit Gemma block 4', c, pc(gm(ratios(keep,c,'FSDP2'))))
     if name=='wiki':
@@ -287,11 +287,11 @@ for model in ('m16','v16'):
             print('F precedes L-E',first,'n',len(values),'L-E/F (%)',round(pc(gm(values)),2))
 
 # Four local-only Gemma allocations at eight GPUs. The reference at 16 GPUs
-# comprises three complete allocations, with no matching across scales.
+# comprises four complete allocations, with no matching across scales.
 g8 = groups['g8',8,4096]
 assert sorted(g8)==[f'g8-8-4096-{i}' for i in range(1,5)]
 assert all(set(v)=={'FSDP2','L-E','L-D'} for v in g8.values())
-assert len(groups['v16',16,4096])==3
+assert len(groups['v16',16,4096])==4
 for num,den in [('L-D','FSDP2'),('L-E','FSDP2'),('L-D','L-E')]:
     report('Gemma 8 GPUs '+num+'/'+den,ratios(g8.values(),num,den))
 for c,t8 in summaries['g8',8,4096].items():

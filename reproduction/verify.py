@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CONFIG = ROOT / "mn5/configs"
 S1 = ROOT / "shard-placement/shard-evidence.zip"
-S1_SHA = "f1e56351137479df4021ee7126a2e8a0a38ca0cd4026f415526e564f82f36205"
+S1_SHA = "ab6f3703d9a2d88480add9cba782da8d8ccb0910614e5f8301606e9fcd1b332e"
 S2 = ROOT / "shard-placement/mn5-audit.zip"
-S2_SHA = "c9d93cda1efdb6fa5056b5a5bc7113d336147a5a20a482639ff82c186a812f84"
+S2_SHA = "6e635ba2a12840947a1a00acb6c42a3e8e9ebc12be2e17bbaa53a65c572ae1ef"
 
 
 def sha(path):
@@ -83,20 +83,20 @@ def check_designs():
     blocks = defaultdict(list)
     for row in rows(DATA / "mn5/conditions.csv"):
         blocks[row["allocation"]].append(row)
-    assert len(blocks) == 36
+    assert len(blocks) == 37
     for label, batch in blocks.items():
         series, count, length, index = label.split("-")
-        block = get_block(series, int(length), int(index))
+        block = get_block(series, int(length), int(index.rstrip("x")))
         assert int(count) == block.get("gpus", 16) and int(length) == block["sequence_length"]
         if series in ("m8", "g8"):
             raw = (json.dumps(block, indent=2) + "\n").encode()
-            assert hashlib.sha256(raw).hexdigest() == manifest[series]["block_design_sha256"][int(index)-1]
+            assert hashlib.sha256(raw).hexdigest() == manifest[series]["block_design_sha256"][int(index.rstrip("x"))-1]
             assert block["hsdp4"]["L"] == protocol[series + "_local"]
         if series in ("m16", "v16"):
-            assert block == protocol["design"][length][int(index)-1]
+            assert block == protocol["design"][length][int(index.rstrip("x"))-1]
         if series == "wiki":
-            assert block["source_rows"] == protocol["wiki_windows"][int(index)-1]
-        incomplete = label == "v16-16-4096-3"
+            assert block["source_rows"] == protocol["wiki_windows"][int(index.rstrip("x"))-1]
+        incomplete = label == "v16-16-4096-3x"
         observed = {int(r["order"]): r["condition"] for r in batch}
         planned = dict(enumerate(block["order"], 1))
         missing = {"X-D", "L-D"} if incomplete else set()
@@ -109,7 +109,7 @@ def check_designs():
                       for c, sizes in spec["gpus_by_strategy"].items() for n in sizes}
     profiles = Counter((r["condition"], int(r["gpus"])) for r in rows(DATA / "truba/truba-ranks.csv"))
     assert profiles == {key: key[1] for key in counts}
-    print("Verified MN5 source digests and 36 planned timing blocks (one incomplete).")
+    print("Verified MN5 source digests and 37 timing allocations (one incomplete).")
     print("Verified 51 TRUBA timings, 17 profiles and 328 rank records.")
 
 
@@ -166,7 +166,7 @@ def check_archive():
             series, _, length, block = label.split("-")
             if series not in ("m16", "v16"):
                 continue
-            layouts = designs[length][int(block) - 1]["hsdp4"]
+            layouts = designs[length][int(block.rstrip("x")) - 1]["hsdp4"]
             assert sorted(ranks) == list(range(16))
             replicas = {}
             for arm in ("L", "X"):
@@ -175,14 +175,50 @@ def check_archive():
                 replicas[arm] = [set(col) for col in zip(*groups, strict=True)]
             assert replicas["L"] == replicas["X"]
             checked += 1
-        assert checked == 16
-        print("Verified replica sets from the physical slots of all 16 placement allocations.")
+        assert checked == 17
+        print("Verified replica sets from the physical slots of all 17 placement allocations.")
         qwen = json.loads(archive.read("qwen27.json"))
         for row in rows(DATA / "mn5/rank0_steps.csv"):
             case = qwen[row["allocation"]][row["condition"]]
             assert case["rank0_s"][int(row["step"])] == float(row["seconds"])
         run(work / "step_audit.py")
-    print("The combined report matches S1 byte for byte. S2 verifies 182 MN5 summaries.")
+    print("The combined report matches S1 byte for byte. S2 verifies 189 MN5 summaries.")
+
+
+def check_paired():
+    archive = ROOT / "shard-placement/qwen27-paired.zip"
+    assert sha(archive) == "d1d6d408be2e07fdeb59fea496594071c8d14808408b2bc407bbe743fb23b468"
+    config = json.loads((CONFIG / "manifests/Qwen3.6-27B.json").read_text())
+    design = run_path(str(ROOT / "mn5/src/m8/mn5_extra_design.py"))["design"]
+    with ZipFile(archive) as z, tempfile.TemporaryDirectory() as tmp:
+        z.extractall(tmp)
+        specs = json.loads(z.read("designs.json"))
+        hashes = json.loads(z.read("launch_digests.json"))
+        assert specs.keys() == hashes.keys() == {f"{s}-{i}" for s in ("m27", "wiki27") for i in range(1, 5)}
+        for label, spec in specs.items():
+            series, index = label.split("-")
+            inputs = hashes[label]
+            sources = ROOT / "mn5/src"
+            assert inputs["config.json"] == config["config_sha256"]
+            for file, digest in inputs.items():
+                if file.endswith(".py") and file != "plan.py":
+                    path = sources / ("m8" if series == "m27" else "wiki27") / file
+                    assert sha(path if path.exists() else sources / file) == digest, file
+            if series == "m27":
+                block = design("qwen27", 16, int(index))
+                assert hashlib.sha256((json.dumps(block, indent=2) + "\n").encode()).hexdigest() == inputs["design.json"]
+                assert spec["mesh"] == json.loads(json.dumps(block["hsdp4"]))
+                assert spec["order"] == list(block["order"])
+            else:
+                weights = json.loads((CONFIG / "manifests/Qwen3.6-27B-weights.json").read_text())
+                assert weights["repo"] == config["repo"]
+                assert spec["model_revision"] == weights["revision"]
+                assert spec["checkpoint_sha256"] == weights["sha256"]
+                assert sum(k.endswith(".safetensors") for k in spec["checkpoint_sha256"]) == 15
+        script = ROOT / "reproduction/replay_qwen27.py"
+        assert script.read_bytes() == z.read(script.name)
+        assert run(script) == run(Path(tmp) / script.name)
+    print("Verified S4, eight paired allocations and 32 Qwen 27B conditions.")
 
 
 if __name__ == "__main__":
@@ -197,3 +233,4 @@ if __name__ == "__main__":
     check_designs()
     check_archive()
     check_profiles()
+    check_paired()

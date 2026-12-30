@@ -702,7 +702,7 @@
     ]
   ],
   "failures": [
-    "v16-16-4096-3: X-D allocation timeout, L-D connection reset. All five completed cases retained with included=0.",
+    "v16-16-4096-3x: X-D allocation timeout, L-D connection reset. All five completed cases retained with included=0. Separate allocation v16-16-4096-3 covers all seven conditions.",
     "b32: four CUDA library read failures excluded before timing.",
     "Additional 4096-token Qwen trace: analysis dependency missing. No comparative estimate.",
     "Performance estimates use complete blocks within the stated GPU counts."

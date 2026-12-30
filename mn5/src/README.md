@@ -10,3 +10,5 @@ Use the [entry points and arguments](../README.md) for the desired series. Each 
 The [measurement manifest](../configs/provenance.json) gives SHA-256 digests by series. The [audit data](../../shard-placement/) contain anonymous slot indices and separate profile records.
 
 [profile4096](profile4096/) captures the four placement and schedule conditions on Qwen 9B and Gemma 12B. The launch digests are in [provenance.json](../configs/provenance.json).
+
+[m8](m8/) also implements Qwen 27B placement on 16 GPUs. [wiki27](wiki27/) contains the matched modules for Qwen 27B on WikiText-103. See the [launch arguments](../README.md) and [S4](../../shard-placement/qwen27-paired.zip).
