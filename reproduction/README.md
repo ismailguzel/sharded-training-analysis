@@ -21,6 +21,8 @@ The verifier compares the split data and report with S1, checks public source di
 | Released weights and WikiText-103 | wiki, real change, synthetic change and their paired comparison |
 | Qwen 27B paired comparisons | [Placement and workload ratios](replay_qwen27.py) on separate allocations |
 | Qwen 27B across systems | b16, b32 and truba at matching GPU counts |
+| Figure 4, mean and median step times | S2, figure4_sensitivity.py. Each step uses the maximum time across ranks before aggregation |
+| Repeated GPU sets | S2 and S4, reuse.py. Compare equal weight per block with equal weight per distinct GPU set within a series |
 | Table 5, profile contrasts | [Exposure by allocation](../data/mn5/nsight-exposure.csv) and [Nsight analysis](replay_nsight.py) |
 | Profile and FP32 diagnostics | [Reduced diagnostics](../data/mn5/diagnostics.json) and separate audit outputs |
 

@@ -17,9 +17,9 @@ ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 CONFIG = ROOT / "mn5/configs"
 S1 = ROOT / "shard-placement/shard-evidence.zip"
-S1_SHA = "ab6f3703d9a2d88480add9cba782da8d8ccb0910614e5f8301606e9fcd1b332e"
+S1_SHA = "b12cc171309152cc805606113f2d5b5bd9110adf942ec09cab6b66a393a3fd5d"
 S2 = ROOT / "shard-placement/mn5-audit.zip"
-S2_SHA = "6e635ba2a12840947a1a00acb6c42a3e8e9ebc12be2e17bbaa53a65c572ae1ef"
+S2_SHA = "f4ba77f978c08cc31201169b873f6ba321dc39616f121ac26faeeea64e447846"
 
 
 def sha(path):
@@ -115,7 +115,7 @@ def check_designs():
 
 def check_profiles():
     archive = ROOT / "shard-placement/nsight-mn5.zip"
-    assert sha(archive) == "9e5d7b24f9ff21e937ac0296f391d1c079e13fbf1b730856d970b4a580484ddb"
+    assert sha(archive) == "e73983addddec218e15920526d932e379f22907504b3a4f15b2d2779549ec66d"
     manifest = json.loads((CONFIG / "provenance.json").read_text())
     layouts = run_path(str(ROOT / "mn5/src/plan.py"))["pilot"]()["blocks"]
     with ZipFile(archive) as z, tempfile.TemporaryDirectory() as tmp:
@@ -123,15 +123,24 @@ def check_profiles():
         assert z.read("exposure.csv") == (DATA / "mn5/nsight-exposure.csv").read_bytes()
         assert json.loads(z.read("qwen2048.json")) == json.loads((DATA / "mn5/diagnostics.json").read_text())["qwen"]
         digests = json.loads(z.read("launch_digests.json"))
+        counts = Counter(name.split("-")[0] for name in digests)
+        for family in ("qwen9", "gemma12"):
+            assert counts[family] == manifest["profile4096-" + family]["records"] == 2
         for name, spec in json.loads(z.read("designs.json")).items():
             assert spec["mesh"] == layouts[spec["layout"] - 1]["hsdp4"]
             group = manifest["profile4096-" + name.split("-")[0]]
             inputs = {Path(k).name: v for k, v in group["measurement_sha256"].items()}
+            # The first Qwen pairing used the same trace reader offline.
+            # Its digest is in the second launch manifest, not the first.
+            offline = group.get("offline_analysis_inputs", {}).get(name, [])
+            for script in offline:
+                assert script not in digests[name]
+                assert inputs.pop(script) == digests["qwen9-4096-profile-2"][script]
             assert inputs | group["other_inputs"] == digests[name]
         script = ROOT / "reproduction/replay_nsight.py"
         assert z.read(script.name) == script.read_bytes()
         assert run(script) == run(Path(tmp) / script.name)
-    print("Verified S3, 192 rank summaries and four exposure contrasts.")
+    print("Verified S3, 256 rank summaries and five exposure contrasts.")
 
 
 def check_archive():
@@ -147,6 +156,8 @@ def check_archive():
         for file in ["mn5/diagnostics.json", "truba/truba-ranks.csv", "truba/truba-match.csv",
                      "truba/truba-volume.csv", "truba/truba-counts.csv"]:
             assert (DATA / file).read_bytes() == archive.read(Path(file).name)
+        for name in ("protocol.json", "versions.json"):
+            assert (DATA / name).read_bytes() == archive.read(name)
         s1_report = run(work / "replay.py")
     assert run(ROOT / "reproduction/replay.py") == s1_report
     assert run(ROOT / "shard-placement/evidence/replay.py") == s1_report
@@ -182,12 +193,14 @@ def check_archive():
             case = qwen[row["allocation"]][row["condition"]]
             assert case["rank0_s"][int(row["step"])] == float(row["seconds"])
         run(work / "step_audit.py")
+        for name in ("figure4_sensitivity.py", "reuse.py"):
+            print(run(work / name).decode(), end="")
     print("The combined report matches S1 byte for byte. S2 verifies 189 MN5 summaries.")
 
 
 def check_paired():
     archive = ROOT / "shard-placement/qwen27-paired.zip"
-    assert sha(archive) == "d1d6d408be2e07fdeb59fea496594071c8d14808408b2bc407bbe743fb23b468"
+    assert sha(archive) == "a58506dd0bcbaccce759f8084e2adb231d42bce04596ed81a975759baf7cfaa2"
     config = json.loads((CONFIG / "manifests/Qwen3.6-27B.json").read_text())
     design = run_path(str(ROOT / "mn5/src/m8/mn5_extra_design.py"))["design"]
     with ZipFile(archive) as z, tempfile.TemporaryDirectory() as tmp:
@@ -218,6 +231,7 @@ def check_paired():
         script = ROOT / "reproduction/replay_qwen27.py"
         assert script.read_bytes() == z.read(script.name)
         assert run(script) == run(Path(tmp) / script.name)
+        print(run(Path(tmp) / "reuse.py").decode(), end="")
     print("Verified S4, eight paired allocations and 32 Qwen 27B conditions.")
 
 

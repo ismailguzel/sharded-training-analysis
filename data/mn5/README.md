@@ -16,8 +16,8 @@ The [designs](../../mn5/configs/) preserve the planned orders. Each wiki window 
 
 ## Nsight Systems
 
-The [exposure table](nsight-exposure.csv) lists four complete profiling allocations. Each condition covers two optimizer steps on 16 GPUs. The [offline analysis](../../reproduction/replay_nsight.py) reads [S3](../../shard-placement/nsight-mn5.zip), including 192 rank summaries at 4,096 tokens and the Qwen 2,048-token aggregate from S1.
+The [exposure table](nsight-exposure.csv) lists five complete profiling allocations. Each condition covers two optimizer steps on 16 GPUs. The [offline analysis](../../reproduction/replay_nsight.py) reads [S3](../../shard-placement/nsight-mn5.zip), including 256 rank summaries at 4,096 tokens and the Qwen 2,048-token aggregate from S1.
 
-Each schedule has a placement penalty X minus L. The last three columns give the change in that penalty under deferral for NCCL kernel time, overlap with other kernels and exposed NCCL time. For each of the three 4,096-token captures, deferral increased the NCCL penalty while the overlap penalty increased by more. Exposure therefore increased less under deferral. Profile allocations are separate from the unprofiled timing blocks.
+Each schedule has a placement penalty X minus L. The last three columns give the change in that penalty under deferral for NCCL kernel time, overlap with other kernels and exposed NCCL time. In all four 4,096-token captures, deferral increased the cross-node penalty in total NCCL time. The increase in overlap more than offset it, reducing the penalty in exposed time. Profile allocations are separate from the unprofiled timing blocks.
 
 [S4](../../shard-placement/qwen27-paired.zip) stores the Qwen 27B placement and workload trials separately from the B16 and B32 rank-zero measurements.

@@ -103,8 +103,16 @@ def main():
     specs = json.loads(files["designs.json"])
     records = json.loads(files["measurements.json"])
     assert specs.keys() == records.keys() == json.loads(files["launch_digests.json"]).keys()
-    assert set(records) == {"qwen9-4096-profile-2", "gemma12-4096-profile-1", "gemma12-4096-profile-2"}
-    assert specs["gemma12-4096-profile-1"]["order"] == specs["gemma12-4096-profile-2"]["order"][::-1]
+    assert set(records) == {"qwen9-4096-profile-1", "qwen9-4096-profile-2", "gemma12-4096-profile-1", "gemma12-4096-profile-2"}
+    for model in ("qwen9", "gemma12"):
+        first, second = (model + "-4096-profile-" + str(i) for i in (1, 2))
+        assert specs[first]["order"] == specs[second]["order"][::-1]
+        for i, key in enumerate((first, second), start=1):
+            assert specs[key]["layout"] == i
+            pairs = sorted({tuple(sorted({r // 4 for r in g})) for g in specs[key]["mesh"]["X"]})
+            assert pairs == {1: [(0, 1), (2, 3)], 2: [(0, 2), (1, 3)]}[i]
+        for arm in ARMS:
+            assert records[first][arm]["audits"] == records[second][arm]["audits"]
     reference = json.loads(files["qwen2048.json"])
     assert reference["sequence_length"] == 2048 and reference["gpus"] == 16
     print("Exposed seconds per step: L-E X-E L-D X-D X-L(E) X-L(D), interactions for NCCL, overlap, exposure")
@@ -116,7 +124,7 @@ def main():
         check_groups(spec, cases)
         rows.append(profile_row(label, {c: trace_summary(v) for c, v in cases.items()}))
     assert rows == list(csv.reader(files["exposure.csv"].decode().splitlines()))[1:]
-    print("Verified 192 rank summaries at 4,096 tokens and four allocation-level exposure contrasts.")
+    print("Verified 256 rank summaries at 4,096 tokens and five allocation-level exposure contrasts.")
 
 
 if __name__ == "__main__":

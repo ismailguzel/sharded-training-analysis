@@ -229,7 +229,10 @@
     }
   },
   "profile4096-qwen9": {
-    "records": 1,
+    "records": 2,
+    "offline_analysis_inputs": {
+      "qwen9-4096-profile-1": ["overlap_from_nsys.py"]
+    },
     "source_sha256": {
       "mn5/src/model_preflight.py": "bbec25d3099dbe86600b5a8aff22e630894190656306217487523b1df03e929c",
       "mn5/analysis/overlap_from_nsys.py": "00210b5e40348c9113d1a5f2a0084462febce05d95e5d076798c4fb32e664497",

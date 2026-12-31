@@ -4,6 +4,7 @@ The measurement program [qwen9_p5.py](qwen9_p5.py) uses the sibling [mesh module
 
 | Model | Layout | Ordered cases | Node pairs |
 | --- | --- | --- | --- |
+| Qwen 9B | 1 | X-D, L-E, L-D, X-E | (0,1) and (2,3) |
 | Qwen 9B | 2 | X-E, L-D, L-E, X-D | (0,2) and (1,3) |
 | Gemma 12B | 1 | X-D, L-E, L-D, X-E | (0,1) and (2,3) |
 | Gemma 12B | 2 | X-E, L-D, L-E, X-D | (0,2) and (1,3) |

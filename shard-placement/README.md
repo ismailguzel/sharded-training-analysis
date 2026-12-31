@@ -9,4 +9,6 @@ Each ZIP contains the data, a Python program, field definitions and SHA-256 chec
 | [S3 · Nsight Systems profiles](nsight-mn5.zip) | `python3 -I replay_nsight.py` | Exposed NCCL time, overlap and logical collectives for Qwen 9B and Gemma 12B |
 | [S4 · Qwen 27B paired measurements](qwen27-paired.zip) | `python3 -I replay_qwen27.py` | Timing arrays, layouts, workload windows and paired changes at 16 GPUs |
 
-The [reproduction guide](../reproduction/) maps the outputs to the study. S2 provides the measurements underlying the MN5 summaries in S1. S1 and S2 share timing allocation labels. S3 covers separate profiling runs.
+The [reproduction guide](../reproduction/) maps the outputs to the study. S2 provides the measurements underlying the MN5 summaries in S1. S1 and S2 share timing allocation labels. S3 covers separate profiling runs. At 4,096 tokens, each model has two node pairings. Qwen 9B pairing 1 uses offline exports of the captured reports. The 2,048-token Qwen 9B profile is an aggregate shared with S1.
+
+For Figure 4, run `python3 -I figure4_sensitivity.py` in the extracted S2 directory. Run `python3 -I reuse.py` separately in S2 and S4 to compare equal weighting by allocation and by distinct GPU set. The labels in each archive are anonymous.

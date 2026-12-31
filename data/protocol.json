@@ -704,7 +704,7 @@
   "failures": [
     "v16-16-4096-3x: X-D allocation timeout, L-D connection reset. All five completed cases retained with included=0. Separate allocation v16-16-4096-3 covers all seven conditions.",
     "b32: four CUDA library read failures excluded before timing.",
-    "Additional 4096-token Qwen trace: analysis dependency missing. No comparative estimate.",
+    "Qwen 9B at 4096 tokens, pairing 1: postprocessing failed after capture. All 64 reports were exported and verified offline. Both pairings are included in S3.",
     "Performance estimates use complete blocks within the stated GPU counts."
   ],
   "truba_versions": "Unavailable at per-run granularity",
