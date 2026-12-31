@@ -2,6 +2,17 @@
 
 How does the cost of spanning nodes change when replicas synchronize only at the end of gradient accumulation? This repository contains the code and measurements for a controlled study on **MareNostrum 5 (MN5)** and a comparison of Qwen 27B on **TRUBA and MN5**.
 
+## Computing systems
+
+The [Barcelona Supercomputing Center](https://res2.bsc.es/en/about-res/nodes/marenostrum-5-bsc) hosts MareNostrum 5 in Spain. [TÜBİTAK ULAKBİM](https://ulakbim.tubitak.gov.tr/en/performance-boost-from-our-arf-acc-supercomputers/) operates TRUBA in Türkiye. Table 2 describes the nodes used in the experiments.
+
+| System | Partition and nodes used | GPUs per node | Nominal memory per GPU |
+| --- | --- | --- | --- |
+| MareNostrum 5 | ACC | 4 NVIDIA H100 | 64 GB |
+| TRUBA | ARF-ACC, [kolyoz-cuda](https://docs.truba.gov.tr/1-kaynaklar/arf_acc/arf_acc_kuyruk_bilgisi.html), H200 nodes | 4 NVIDIA H200 | 141 GB |
+
+The Qwen 27B comparison uses the same group layout at 16 and 32 GPUs on both systems. Each contrast compares configurations within a system. Hardware, software and run order vary across sites.
+
 ## Reproduce the results offline
 
 From the repository root, use Python 3.10 or higher with the standard library. No GPU, network access, external data or package installation is required.
@@ -14,7 +25,7 @@ python3 -I reproduction/replay_qwen27.py
 python3 -I reproduction/sensitivity.py
 ```
 
-Verification checks all four [supplements](shard-placement/), source digests, block orders and timing windows. The reports cover timing, memory, scaling and Nsight Systems contrasts. Verification also prints the mean and median comparisons for Figure 4 and the sensitivity to repeated GPU sets.
+Verification checks all four [supplements](shard-placement/), source digests, block orders and timing windows. The reports cover timing, memory, scaling and Nsight Systems contrasts. Verification also prints the mean and median comparisons for Figure 3 and the sensitivity to repeated GPU sets.
 
 | Study component | Design | Where to start |
 | --- | --- | --- |

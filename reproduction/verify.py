@@ -19,7 +19,7 @@ CONFIG = ROOT / "mn5/configs"
 S1 = ROOT / "shard-placement/shard-evidence.zip"
 S1_SHA = "b12cc171309152cc805606113f2d5b5bd9110adf942ec09cab6b66a393a3fd5d"
 S2 = ROOT / "shard-placement/mn5-audit.zip"
-S2_SHA = "74a2c8b3ddbd2a5ff7e86f1ce3cf8bfdf96d5b573b89008e1beebbd1305fd12e"
+S2_SHA = "dd10674aeb469d3c0d02df3739c50b2bfee15f054c68a3dcf9e72775f80237d4"
 
 
 def sha(path):
@@ -202,7 +202,12 @@ def check_archive():
                       b"rank zero -2.1715", b"step maximum -2.1711", b"-4.6317"):
             assert value in report, value
         print("Verified the cross-supplement checks and trial costs.")
-        for name in ("figure4_sensitivity.py", "reuse.py"):
+        for doc in ("README.md", "figure3_sensitivity.py"):
+            text = archive.read(doc).decode()
+            assert "Figure 3" in text and "figure3_sensitivity.py" in text
+            assert "Section 6.1" not in text
+        assert b"Section 4.3" in archive.read("figure3_sensitivity.py")
+        for name in ("figure3_sensitivity.py", "reuse.py"):
             print(run(work / name).decode(), end="")
     print("The combined report matches S1 byte for byte. S2 verifies 189 MN5 summaries.")
 

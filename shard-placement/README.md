@@ -13,4 +13,4 @@ The [reproduction guide](../reproduction/) maps the outputs to the study. S2 pro
 
 From the extracted S2 directory, run `python3 -I sensitivity.py /path/to/archives` with the folder holding all four ZIP files. This checks launch order, the influence of Gemma block 4, trial costs, kernel times and rank aggregation.
 
-For Figure 4, run `python3 -I figure4_sensitivity.py` in the extracted S2 directory. Run `python3 -I reuse.py` separately in S2 and S4 to compare equal weighting by allocation and by distinct GPU set. The labels in each archive are anonymous.
+For Figure 3, run `python3 -I figure3_sensitivity.py` in the extracted S2 directory. Run `python3 -I reuse.py` separately in S2 and S4 to compare equal weighting by allocation and by distinct GPU set. The labels in each archive are anonymous.
