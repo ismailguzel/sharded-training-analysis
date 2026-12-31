@@ -7,6 +7,7 @@ python3 -I reproduction/verify.py
 python3 -I reproduction/replay.py > report.txt
 python3 -I reproduction/replay_nsight.py > profiles.txt
 python3 -I reproduction/replay_qwen27.py > paired.txt
+python3 -I reproduction/sensitivity.py > sensitivity.txt
 python3 -I truba/analysis/analyze.py > truba.txt
 ```
 
@@ -22,6 +23,10 @@ The verifier compares the split data and report with S1, checks public source di
 | Qwen 27B paired comparisons | [Placement and workload ratios](replay_qwen27.py) on separate allocations |
 | Qwen 27B across systems | b16, b32 and truba at matching GPU counts |
 | Figure 4, mean and median step times | S2, figure4_sensitivity.py. Each step uses the maximum time across ranks before aggregation |
+| Launch order and Gemma block 4 (Section 5.1) | [Sensitivity checks](sensitivity.py), first launch excess and block medians |
+| Profile levels (Table 5) and timing sensitivity (Tables 6 and 7) | sensitivity.txt, profile times and mean versus median contrasts |
+| Qwen 27B synthetic comparison (Table 12) | sensitivity.txt, rank zero and per-step maximum across ranks |
+| Trial costs (Section 8.3) | sensitivity.txt, discarded runs and estimated updates to recover their cost, including Gemma without block 4 |
 | Repeated GPU sets | S2 and S4, reuse.py. Compare equal weight per block with equal weight per distinct GPU set within a series |
 | Table 5, profile contrasts | [Exposure by allocation](../data/mn5/nsight-exposure.csv) and [Nsight analysis](replay_nsight.py) |
 | Profile and FP32 diagnostics | [Reduced diagnostics](../data/mn5/diagnostics.json) and separate audit outputs |

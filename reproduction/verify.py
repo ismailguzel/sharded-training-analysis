@@ -19,7 +19,7 @@ CONFIG = ROOT / "mn5/configs"
 S1 = ROOT / "shard-placement/shard-evidence.zip"
 S1_SHA = "b12cc171309152cc805606113f2d5b5bd9110adf942ec09cab6b66a393a3fd5d"
 S2 = ROOT / "shard-placement/mn5-audit.zip"
-S2_SHA = "f4ba77f978c08cc31201169b873f6ba321dc39616f121ac26faeeea64e447846"
+S2_SHA = "74a2c8b3ddbd2a5ff7e86f1ce3cf8bfdf96d5b573b89008e1beebbd1305fd12e"
 
 
 def sha(path):
@@ -193,6 +193,15 @@ def check_archive():
             case = qwen[row["allocation"]][row["condition"]]
             assert case["rank0_s"][int(row["step"])] == float(row["seconds"])
         run(work / "step_audit.py")
+        script = ROOT / "reproduction/sensitivity.py"
+        assert archive.read(script.name) == script.read_bytes()
+        report = run(script)
+        assert report == subprocess.check_output(
+            [sys.executable, "-I", str(work / script.name), str(S2.parent)], cwd=work)
+        for value in (b"844.19 updates", b"4095.25 updates", b"6132.42 updates",
+                      b"rank zero -2.1715", b"step maximum -2.1711", b"-4.6317"):
+            assert value in report, value
+        print("Verified the cross-supplement checks and trial costs.")
         for name in ("figure4_sensitivity.py", "reuse.py"):
             print(run(work / name).decode(), end="")
     print("The combined report matches S1 byte for byte. S2 verifies 189 MN5 summaries.")

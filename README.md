@@ -11,6 +11,7 @@ python3 -I reproduction/verify.py
 python3 -I reproduction/replay.py
 python3 -I reproduction/replay_nsight.py
 python3 -I reproduction/replay_qwen27.py
+python3 -I reproduction/sensitivity.py
 ```
 
 Verification checks all four [supplements](shard-placement/), source digests, block orders and timing windows. The reports cover timing, memory, scaling and Nsight Systems contrasts. Verification also prints the mean and median comparisons for Figure 4 and the sensitivity to repeated GPU sets.
